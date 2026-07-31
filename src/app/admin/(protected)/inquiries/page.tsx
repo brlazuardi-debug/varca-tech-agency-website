@@ -23,43 +23,51 @@ export default async function InquiriesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold text-slate-900">Inquiries</h1>
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <Mail className="h-5 w-5 text-slate-400" /> Daftar Inquiry
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">Inquiries</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Kelola semua inquiry dari calon klien.
+        </p>
+      </div>
+      <Card className="shadow-card">
+        <CardHeader className="border-b border-border/50 pb-4">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
+              <Mail className="h-4 w-4 text-primary" />
+            </div>
+            Daftar Inquiry
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-5">
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Nama</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Layanan</TableHead>
-                <TableHead>Pesan</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Tanggal</TableHead>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Nama</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Email</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Layanan</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Pesan</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tanggal</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {list.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center text-slate-400">
+                  <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
                     Belum ada inquiry.
                   </TableCell>
                 </TableRow>
               )}
               {list.map(({ inquiry: i, serviceName }) => (
-                <TableRow key={i.id}>
-                  <TableCell className="font-medium text-slate-900">{i.name}</TableCell>
-                  <TableCell className="text-slate-600">{i.email}</TableCell>
-                  <TableCell>{serviceName || "-"}</TableCell>
-                  <TableCell className="max-w-xs truncate text-slate-600">{i.message}</TableCell>
+                <TableRow key={i.id} className="group transition-colors hover:bg-muted/50">
+                  <TableCell className="font-medium text-foreground">{i.name}</TableCell>
+                  <TableCell className="text-muted-foreground">{i.email}</TableCell>
+                  <TableCell className="text-muted-foreground">{serviceName || "—"}</TableCell>
+                  <TableCell className="max-w-xs truncate text-muted-foreground">{i.message}</TableCell>
                   <TableCell>
                     <InquiryStatusSelect id={i.id} status={i.status} />
                   </TableCell>
-                  <TableCell className="text-slate-500">
+                  <TableCell className="text-muted-foreground">
                     {new Date(i.createdAt).toLocaleDateString("id-ID", {
                       day: "numeric",
                       month: "short",

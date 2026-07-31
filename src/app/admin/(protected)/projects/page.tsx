@@ -16,9 +16,9 @@ import {
 import { ProjectDialog } from "@/components/admin/project-dialog";
 
 const statusStyles: Record<string, string> = {
-  published: "bg-green-100 text-green-800",
-  draft: "bg-yellow-100 text-yellow-800",
-  archived: "bg-slate-100 text-slate-800",
+  published: "bg-green-500/10 text-green-600 border border-green-500/20",
+  draft: "bg-yellow-500/10 text-yellow-600 border border-yellow-500/20",
+  archived: "bg-muted text-muted-foreground",
 };
 
 export default async function ProjectsPage() {
@@ -27,51 +27,59 @@ export default async function ProjectsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-slate-900">Proyek</h1>
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Proyek</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Kelola proyek portfolio.</p>
+        </div>
         <ProjectDialog mode="create" />
       </div>
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <FolderKanban className="h-5 w-5 text-slate-400" /> Daftar Proyek
+      <Card className="shadow-card">
+        <CardHeader className="border-b border-border/50 pb-4">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
+              <FolderKanban className="h-4 w-4 text-primary" />
+            </div>
+            Daftar Proyek
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="pt-5">
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead>Judul</TableHead>
-                <TableHead>Slug</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Featured</TableHead>
-                <TableHead>Tanggal</TableHead>
-                <TableHead>Aksi</TableHead>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Judul</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Slug</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Featured</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tanggal</TableHead>
+                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground text-right">Aksi</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {list.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center text-slate-400">
+                  <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
                     Belum ada proyek.
                   </TableCell>
                 </TableRow>
               )}
               {list.map((p) => (
-                <TableRow key={p.id}>
-                  <TableCell className="font-medium text-slate-900">{p.title}</TableCell>
-                  <TableCell className="text-slate-500">{p.slug}</TableCell>
+                <TableRow key={p.id} className="group transition-colors hover:bg-muted/50">
+                  <TableCell className="font-medium text-foreground">{p.title}</TableCell>
+                  <TableCell className="text-muted-foreground">{p.slug}</TableCell>
                   <TableCell>
-                    <Badge className={statusStyles[p.status] ?? ""}>{p.status}</Badge>
+                    <Badge className={statusStyles[p.status] ?? "bg-muted text-muted-foreground"}>
+                      {p.status}
+                    </Badge>
                   </TableCell>
-                  <TableCell>{p.featured ? "✓" : "–"}</TableCell>
-                  <TableCell className="text-slate-500">
+                  <TableCell className="text-muted-foreground">{p.featured ? "✓" : "–"}</TableCell>
+                  <TableCell className="text-muted-foreground">
                     {new Date(p.createdAt).toLocaleDateString("id-ID", {
                       day: "numeric",
                       month: "short",
                       year: "numeric",
                     })}
                   </TableCell>
-                  <TableCell>
+                  <TableCell className="text-right">
                     <ProjectDialog
                       mode="edit"
                       project={{ ...p, status: p.status as "draft" | "published" | "archived" }}
