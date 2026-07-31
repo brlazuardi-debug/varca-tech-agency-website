@@ -37,9 +37,7 @@ export function ServicesScrollDemo() {
       <ContainerScroll
         titleComponent={
           <>
-            <h2 className="text-3xl font-semibold text-black dark:text-white">
-              Our Services
-            </h2>
+            <h2 className="text-3xl font-semibold text-black dark:text-white">Our Services</h2>
             <p className="text-slate-600 dark:text-slate-400 mt-2">
               Comprehensive digital solutions for your business
             </p>
@@ -65,9 +63,7 @@ export function ProjectsScrollDemo() {
       <ContainerScroll
         titleComponent={
           <>
-            <h2 className="text-3xl font-semibold text-black dark:text-white">
-              Featured Projects
-            </h2>
+            <h2 className="text-3xl font-semibold text-black dark:text-white">Featured Projects</h2>
             <p className="text-slate-600 dark:text-slate-400 mt-2">
               Delivering excellence, one project at a time
             </p>
