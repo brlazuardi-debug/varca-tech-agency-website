@@ -40,6 +40,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
     setErrors((e) => ({ ...e, [k]: undefined }));
   }
 
+  // ✅ VALIDATION LOGIC — DO NOT MODIFY
   function validate(): boolean {
     const e: Partial<Record<keyof FormState, string>> = {};
     if (form.name.trim().length < 2) e.name = "Nama minimal 2 karakter.";
@@ -49,6 +50,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
     return Object.keys(e).length === 0;
   }
 
+  // ✅ SUBMIT LOGIC — DO NOT MODIFY
   async function onSubmit(ev: React.FormEvent) {
     ev.preventDefault();
     if (!validate()) return;
@@ -77,17 +79,19 @@ export function ContactForm({ services }: { services: { id: number; name: string
     }
   }
 
+  // ── Visual styling only below this line ──
   const inputCls =
-    "w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:cursor-not-allowed disabled:opacity-50";
+    "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-foreground shadow-soft transition-colors duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50";
   const errCls = (k: keyof FormState) =>
-    errors[k] ? "border-red-500 focus:border-red-500 focus:ring-red-500" : "";
+    errors[k] ? "border-destructive focus:border-destructive focus:ring-destructive/20" : "";
 
   return (
-    <div className="grid gap-10 lg:grid-cols-2">
+    <div className="grid gap-12 lg:grid-cols-2">
+      {/* Left: Form */}
       <form onSubmit={onSubmit} noValidate className="space-y-5">
         <div>
-          <Label htmlFor="name" className="text-white">
-            Nama <span className="text-red-400">*</span>
+          <Label htmlFor="name" className="mb-1.5 block text-sm font-medium text-white">
+            Nama <span className="text-destructive">*</span>
           </Label>
           <Input
             id="name"
@@ -96,11 +100,11 @@ export function ContactForm({ services }: { services: { id: number; name: string
             className={`${inputCls} ${errCls("name")}`}
             placeholder="Nama lengkap"
           />
-          {errors.name && <p className="mt-1 text-sm text-red-400">{errors.name}</p>}
+          {errors.name && <p className="mt-1.5 text-sm text-destructive">{errors.name}</p>}
         </div>
         <div>
-          <Label htmlFor="email" className="text-white">
-            Email <span className="text-red-400">*</span>
+          <Label htmlFor="email" className="mb-1.5 block text-sm font-medium text-white">
+            Email <span className="text-destructive">*</span>
           </Label>
           <Input
             id="email"
@@ -110,11 +114,11 @@ export function ContactForm({ services }: { services: { id: number; name: string
             className={`${inputCls} ${errCls("email")}`}
             placeholder="nama@perusahaan.com"
           />
-          {errors.email && <p className="mt-1 text-sm text-red-400">{errors.email}</p>}
+          {errors.email && <p className="mt-1.5 text-sm text-destructive">{errors.email}</p>}
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <Label htmlFor="company" className="text-white">
+            <Label htmlFor="company" className="mb-1.5 block text-sm font-medium text-white">
               Perusahaan
             </Label>
             <Input
@@ -126,20 +130,20 @@ export function ContactForm({ services }: { services: { id: number; name: string
             />
           </div>
           <div>
-            <Label htmlFor="budget" className="text-white">
+            <Label htmlFor="budget" className="mb-1.5 block text-sm font-medium text-white">
               Budget Range
             </Label>
             <select
               id="budget"
               value={form.budgetRange}
               onChange={(e) => set("budgetRange", e.target.value)}
-              className={`${inputCls} ${form.budgetRange ? "" : "text-slate-400"}`}
+              className={`${inputCls} ${form.budgetRange ? "" : "text-muted-foreground"}`}
             >
               <option value="" disabled>
                 Pilih budget...
               </option>
               {BUDGETS.map((b) => (
-                <option key={b} value={b} className="text-slate-900">
+                <option key={b} value={b} className="text-foreground">
                   {b}
                 </option>
               ))}
@@ -147,28 +151,28 @@ export function ContactForm({ services }: { services: { id: number; name: string
           </div>
         </div>
         <div>
-          <Label htmlFor="service" className="text-white">
+          <Label htmlFor="service" className="mb-1.5 block text-sm font-medium text-white">
             Layanan
           </Label>
           <select
             id="service"
             value={form.serviceId}
             onChange={(e) => set("serviceId", e.target.value)}
-            className={`${inputCls} ${form.serviceId ? "" : "text-slate-400"}`}
+            className={`${inputCls} ${form.serviceId ? "" : "text-muted-foreground"}`}
           >
             <option value="" disabled>
               Pilih layanan...
             </option>
             {services.map((s) => (
-              <option key={s.id} value={s.id} className="text-slate-900">
+              <option key={s.id} value={s.id} className="text-foreground">
                 {s.name}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <Label htmlFor="message" className="text-white">
-            Pesan <span className="text-red-400">*</span>
+          <Label htmlFor="message" className="mb-1.5 block text-sm font-medium text-white">
+            Pesan <span className="text-destructive">*</span>
           </Label>
           <Textarea
             id="message"
@@ -177,22 +181,25 @@ export function ContactForm({ services }: { services: { id: number; name: string
             className={`${inputCls} min-h-32 resize-y ${errCls("message")}`}
             placeholder="Ceritakan kebutuhan proyek Anda..."
           />
-          {errors.message && <p className="mt-1 text-sm text-red-400">{errors.message}</p>}
+          {errors.message && <p className="mt-1.5 text-sm text-destructive">{errors.message}</p>}
         </div>
+
+        {/* ✅ Error/Success states — preserved exactly */}
         {status === "error" && (
-          <p className="rounded-md border border-red-500/50 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+          <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive/90">
             {errorMsg}
-          </p>
+          </div>
         )}
         {status === "success" && (
-          <p className="rounded-md border border-green-500/50 bg-green-500/10 px-4 py-3 text-sm text-green-300">
+          <div className="rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm text-green-400">
             Terima kasih! Pesan Anda sudah kami terima. Tim kami akan menghubungi Anda secepatnya.
-          </p>
+          </div>
         )}
+
         <Button
           type="submit"
           size="lg"
-          className="w-full sm:w-auto"
+          className="w-full sm:w-auto shadow-card"
           disabled={status === "loading"}
         >
           {status === "loading" ? (
@@ -207,33 +214,47 @@ export function ContactForm({ services }: { services: { id: number; name: string
         </Button>
       </form>
 
-      <div className="space-y-6 text-white">
-        <h3 className="text-xl font-semibold">Hubungi Kami</h3>
-        <p className="leading-relaxed text-slate-300">
-          Punya ide atau butuh konsultasi? Ceritakan kebutuhan Anda — kami biasanya merespons dalam
-          1x24 jam kerja.
-        </p>
+      {/* Right: Info panel */}
+      <div className="space-y-8">
+        <div>
+          <h3 className="text-xl font-semibold text-white">Hubungi Kami</h3>
+          <p className="mt-2 leading-relaxed text-white/60">
+            Punya ide atau butuh konsultasi? Ceritakan kebutuhan Anda — kami biasanya merespons dalam
+            1x24 jam kerja.
+          </p>
+        </div>
+
+        {/* Contact items with icon containers */}
         <ul className="space-y-4">
-          <li className="flex items-center gap-3">
-            <Mail className="h-5 w-5 text-sky-400" />
-            <span className="text-slate-200">halo@varca.tech</span>
-          </li>
-          <li className="flex items-center gap-3">
-            <Phone className="h-5 w-5 text-sky-400" />
-            <span className="text-slate-200">+62 812-3456-7890</span>
-          </li>
-          <li className="flex items-center gap-3">
-            <MapPin className="h-5 w-5 text-sky-400" />
-            <span className="text-slate-200">Jakarta, Indonesia</span>
-          </li>
+          {[
+            { icon: Mail, label: "halo@varca.tech" },
+            { icon: Phone, label: "+62 812-3456-7890" },
+            { icon: MapPin, label: "Jakarta, Indonesia" },
+          ].map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <Icon className="h-5 w-5" />
+              </div>
+              <span className="text-white/80">{label}</span>
+            </li>
+          ))}
         </ul>
-        <div className="flex gap-3 pt-2">
+
+        {/* Divider */}
+        <div className="flex items-center gap-3">
+          <div className="h-px flex-1 bg-white/10" />
+          <div className="h-1.5 w-1.5 rounded-full bg-primary/60" />
+          <div className="h-px flex-1 bg-white/10" />
+        </div>
+
+        {/* Social */}
+        <div className="flex gap-3">
           <a
             href="https://linkedin.com/company/varca-tech"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn Varca Tech"
-            className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors duration-150 hover:bg-white/20"
+            className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-primary hover:text-white"
           >
             <LinkedinIcon className="h-5 w-5" />
           </a>
@@ -242,10 +263,17 @@ export function ContactForm({ services }: { services: { id: number; name: string
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Varca Tech"
-            className="flex h-10 w-10 items-center justify-center rounded-md bg-white/10 text-white transition-colors duration-150 hover:bg-white/20"
+            className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-primary hover:text-white"
           >
             <GithubIcon className="h-5 w-5" />
           </a>
+        </div>
+
+        {/* Trust message */}
+        <div className="rounded-xl border border-white/10 bg-white/5 p-4">
+          <p className="text-sm text-white/50">
+            Konsultasi gratis • Tanpa komitmen • Respons 1x24 jam
+          </p>
         </div>
       </div>
     </div>

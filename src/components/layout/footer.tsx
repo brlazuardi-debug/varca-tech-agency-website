@@ -2,80 +2,99 @@ import Link from "next/link";
 
 import { GithubIcon, LinkedinIcon } from "@/components/layout/social-icons";
 
+const NAV_LINKS = [
+  { href: "#about", label: "Tentang" },
+  { href: "#services", label: "Layanan" },
+  { href: "#portfolio", label: "Portfolio" },
+  { href: "#team", label: "Tim" },
+  { href: "#contact", label: "Kontak" },
+];
+
 export function Footer() {
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 py-12 text-slate-400">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-sky-700 text-sm font-bold text-white">
-              V
-            </span>
-            <span className="text-lg font-bold tracking-tight text-white">
-              Varca<span className="text-sky-400">Tech</span>
-            </span>
-          </Link>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed">
-            Built to Last, Designed to Impress. Agency teknologi yang membangun produk digital
-            berkualitas untuk bisnis Anda.
-          </p>
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Navigasi</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li>
-              <a href="#about" className="transition-colors hover:text-white">
-                Tentang
+    <footer className="border-t border-border bg-foreground text-white/50">
+      {/* Top accent line */}
+      <div className="h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-4">
+          {/* Brand column */}
+          <div className="md:col-span-2">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-soft">
+                V
+              </span>
+              <span className="text-lg font-bold tracking-tight text-white">
+                Varca<span className="text-primary">Tech</span>
+              </span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/40">
+              Built to Last, Designed to Impress. Agency teknologi yang membangun produk digital
+              berkualitas untuk bisnis Anda.
+            </p>
+
+            {/* Social */}
+            <div className="mt-6 flex gap-3">
+              <a
+                href="https://linkedin.com/company/varca-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/8 text-white/50 backdrop-blur-sm transition-all duration-200 hover:bg-primary hover:text-white"
+              >
+                <LinkedinIcon className="h-5 w-5" />
               </a>
-            </li>
-            <li>
-              <a href="#services" className="transition-colors hover:text-white">
-                Layanan
+              <a
+                href="https://github.com/varca-tech"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/8 text-white/50 backdrop-blur-sm transition-all duration-200 hover:bg-primary hover:text-white"
+              >
+                <GithubIcon className="h-5 w-5" />
               </a>
-            </li>
-            <li>
-              <a href="#portfolio" className="transition-colors hover:text-white">
-                Portfolio
-              </a>
-            </li>
-            <li>
-              <a href="#team" className="transition-colors hover:text-white">
-                Tim
-              </a>
-            </li>
-            <li>
-              <a href="#contact" className="transition-colors hover:text-white">
-                Kontak
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-white">Ikuti Kami</h3>
-          <div className="mt-4 flex gap-3">
-            <a
-              href="https://linkedin.com/company/varca-tech"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="flex h-10 w-10 items-center justify-center rounded-md bg-slate-800 text-slate-300 transition-colors hover:bg-sky-700 hover:text-white"
-            >
-              <LinkedinIcon className="h-5 w-5" />
-            </a>
-            <a
-              href="https://github.com/varca-tech"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="flex h-10 w-10 items-center justify-center rounded-md bg-slate-800 text-slate-300 transition-colors hover:bg-sky-700 hover:text-white"
-            >
-              <GithubIcon className="h-5 w-5" />
-            </a>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-white/40">
+              Navigasi
+            </h3>
+            <ul className="mt-4 space-y-2.5">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="text-sm transition-colors duration-150 hover:text-primary"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-xs font-semibold uppercase tracking-widest text-white/40">
+              Kontak
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>halo@varca.tech</li>
+              <li>+62 812-3456-7890</li>
+              <li>Jakarta, Indonesia</li>
+            </ul>
           </div>
         </div>
-      </div>
-      <div className="mx-auto mt-10 max-w-6xl border-t border-slate-800 px-4 pt-6 text-center text-xs sm:px-6">
-        © {new Date().getFullYear()} Varca Tech. All rights reserved.
+
+        {/* Bottom bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+          <p className="text-xs text-white/30">
+            © {new Date().getFullYear()} Varca Tech. All rights reserved.
+          </p>
+          <p className="text-xs text-white/20">Built to Last, Designed to Impress.</p>
+        </div>
       </div>
     </footer>
   );
