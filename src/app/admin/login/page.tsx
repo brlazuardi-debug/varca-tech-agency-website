@@ -43,7 +43,9 @@ export default function AdminLoginPage({
               <Input name="password" type="password" required />
             </label>
             {error ? <p className="text-sm text-destructive">Email atau password salah.</p> : null}
-            <Button className="w-full" type="submit">Masuk</Button>
+            <Button className="w-full" type="submit">
+              Masuk
+            </Button>
           </form>
         </CardContent>
       </Card>

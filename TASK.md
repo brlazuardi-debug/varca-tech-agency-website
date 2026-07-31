@@ -31,7 +31,7 @@ Inisialisasi monorepo Next.js dengan TypeScript, Tailwind CSS, shadcn/ui, dan st
 
 ### VARCA-002: Setup NeonDB & Drizzle ORM
 
-**Status:** ⚠️ Partial (perlu DATABASE_URL)  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -46,7 +46,7 @@ Setup database NeonDB PostgreSQL, konfigurasi Drizzle ORM, dan implementasi sche
 - [x] Seed data untuk: 1 admin user, 4 team members, 3-5 services dummy, 2-3 projects sample
 - [x] Drizzle config dan connection handler terpisah di `src/lib/db.ts`
 
-**Catatan audit:** Schema lengkap di `src/db/schema.ts`, config `drizzle.config.ts`, handler `src/lib/db.ts`. **Blocker:** `DATABASE_URL` belum diisi — `npm run db:push` dan `npm run db:seed` belum bisa diverifikasi sampai user isi `.env.local`. Script seed: `scripts/seed.ts` (admin via `ADMIN_EMAIL`/`ADMIN_PASSWORD`, 4 team, 3 services, 3 projects).
+**Catatan audit:** Schema lengkap di `src/db/schema.ts`, config `drizzle.config.ts`, handler `src/lib/db.ts` (lazy `db()`). Migrasi `drizzle/0000_rapid_marvex.sql` di-apply via psql (drizzle-kit push hang di Neon websocket). Seed diverifikasi: users=1, team_members=4, services=3, projects=3.
 
 ---
 
@@ -76,7 +76,7 @@ Implementasi NextAuth.js v5 (Auth.js) dengan Credentials Provider untuk admin pa
 
 ### VARCA-004: Landing Page — Hero & Navigation
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -84,18 +84,18 @@ Implementasi hero section dan navigation bar yang responsif.
 
 **Acceptance Criteria:**
 
-- [ ] Navbar dengan logo Varca, menu links (About, Services, Portfolio, Team, Contact), dan CTA button
-- [ ] Navbar sticky dengan backdrop blur pada scroll
-- [ ] Mobile hamburger menu dengan animasi smooth
-- [ ] Hero section dengan headline, subheadline, dan 2 CTA buttons (primary + secondary)
-- [ ] Hero responsive: text size menyesuaikan breakpoint
-- [ ] Smooth scroll ke section saat klik menu
+- [x] Navbar dengan logo Varca, menu links (About, Services, Portfolio, Team, Contact), dan CTA button
+- [x] Navbar sticky dengan backdrop blur pada scroll
+- [x] Mobile hamburger menu dengan animasi smooth
+- [x] Hero section dengan headline, subheadline, dan 2 CTA buttons (primary + secondary)
+- [x] Hero responsive: text size menyesuaikan breakpoint
+- [x] Smooth scroll ke section saat klik menu
 
 ---
 
 ### VARCA-005: Landing Page — About & Team Sections
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -103,17 +103,17 @@ Section About Us dan Team yang mengambil data dari database.
 
 **Acceptance Criteria:**
 
-- [ ] About section dengan visi, misi, dan deskripsi agency
-- [ ] Team section grid/card layout (2 kolom mobile, 4 kolom desktop)
-- [ ] Data team di-fetch dari tabel `team_members` via API route atau server component
-- [ ] Tiap card menampilkan foto, nama, role, dan social links (LinkedIn/GitHub)
-- [ ] Animasi fade-in atau stagger saat scroll into view
+- [x] About section dengan visi, misi, dan deskripsi agency
+- [x] Team section grid/card layout (2 kolom mobile, 4 kolom desktop)
+- [x] Data team di-fetch dari tabel `team_members` via API route atau server component
+- [x] Tiap card menampilkan foto, nama, role, dan social links (LinkedIn/GitHub)
+- [x] Animasi fade-in atau stagger saat scroll into view
 
 ---
 
 ### VARCA-006: Landing Page — Services Section
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -121,17 +121,17 @@ Section layanan dengan daftar services dan paket harga dummy dari database.
 
 **Acceptance Criteria:**
 
-- [ ] Services di-fetch dari tabel `services`
-- [ ] Card layout dengan nama layanan, deskripsi, list fitur, dan harga starting
-- [ ] Harga ditampilkan dalam format IDR (e.g., "Mulai dari Rp 5.000.000")
-- [ ] CTA "Konsultasi Gratis" per card yang scroll ke contact form
-- [ ] Status `active` saja yang ditampilkan di landing page
+- [x] Services di-fetch dari tabel `services`
+- [x] Card layout dengan nama layanan, deskripsi, list fitur, dan harga starting
+- [x] Harga ditampilkan dalam format IDR (e.g., "Mulai dari Rp 5.000.000")
+- [x] CTA "Konsultasi Gratis" per card yang scroll ke contact form
+- [x] Status `active` saja yang ditampilkan di landing page
 
 ---
 
 ### VARCA-007: Landing Page — Portfolio Section
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -139,18 +139,18 @@ Grid portofolio project yang diambil dari database NeonDB.
 
 **Acceptance Criteria:**
 
-- [ ] Projects di-fetch dari tabel `projects` (status = published, bisa difilter featured)
-- [ ] Grid layout: 1 kolom mobile, 2 kolom tablet, 3 kolom desktop
-- [ ] Card menampilkan thumbnail, judul, tech stack badges, dan short description
-- [ ] Link ke demo_url atau repo_url (external, open in new tab)
-- [ ] Filter atau kategori (optional, nice to have dalam ticket ini)
-- [ ] Empty state jika belum ada project
+- [x] Projects di-fetch dari tabel `projects` (status = published, bisa difilter featured)
+- [x] Grid layout: 1 kolom mobile, 2 kolom tablet, 3 kolom desktop
+- [x] Card menampilkan thumbnail, judul, tech stack badges, dan short description
+- [x] Link ke demo_url atau repo_url (external, open in new tab)
+- [x] Filter atau kategori (optional, nice to have dalam ticket ini)
+- [x] Empty state jika belum ada project
 
 ---
 
 ### VARCA-008: Landing Page — Contact Form
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -158,13 +158,13 @@ Form inquiry dengan validasi client-side dan integrasi ke API.
 
 **Acceptance Criteria:**
 
-- [ ] Form fields: Nama, Email, Perusahaan (opsional), Layanan (dropdown dari services), Budget Range (dropdown), Pesan (textarea)
-- [ ] Client-side validation dengan pesan error bahasa Indonesia
-- [ ] Loading state saat submit
-- [ ] Integrasi ke `/api/inquiries` (POST)
-- [ ] Success state: pesan sukses ditampilkan, form direset
-- [ ] Error state: pesan error spesifik ditampilkan, form tidak direset
-- [ ] Tidak ada silent failure — semua error path ditangani
+- [x] Form fields: Nama, Email, Perusahaan (opsional), Layanan (dropdown dari services), Budget Range (dropdown), Pesan (textarea)
+- [x] Client-side validation dengan pesan error bahasa Indonesia
+- [x] Loading state saat submit
+- [x] Integrasi ke `/api/inquiries` (POST)
+- [x] Success state: pesan sukses ditampilkan, form direset
+- [x] Error state: pesan error spesifik ditampilkan, form tidak direset
+- [x] Tidak ada silent failure — semua error path ditangani
 
 ---
 
@@ -172,7 +172,7 @@ Form inquiry dengan validasi client-side dan integrasi ke API.
 
 ### VARCA-009: API Route — Inquiry Submission
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -180,20 +180,20 @@ Next.js API route untuk menerima dan menyimpan inquiry ke NeonDB dengan error ha
 
 **Acceptance Criteria:**
 
-- [ ] Endpoint `POST /api/inquiries` terimplementasi
-- [ ] Server-side validation (Zod schema) untuk semua field
-- [ ] Insert ke tabel `inquiries` via Drizzle ORM
-- [ ] Response JSON konsisten: `{ success: boolean, data?: Inquiry, error?: string }`
-- [ ] HTTP status code sesuai: 201 (created), 400 (validation error), 500 (server error)
-- [ ] Error logging ke console/server log
-- [ ] Rate limiting: max 5 request per menit per IP (optional, bisa pakai simple in-memory atau Vercel KV)
-- [ ] Manual test end-to-end: submit form → cek database → verify data tersimpan
+- [x] Endpoint `POST /api/inquiries` terimplementasi
+- [x] Server-side validation (Zod schema) untuk semua field
+- [x] Insert ke tabel `inquiries` via Drizzle ORM
+- [x] Response JSON konsisten: `{ success: boolean, data?: Inquiry, error?: string }`
+- [x] HTTP status code sesuai: 201 (created), 400 (validation error), 500 (server error)
+- [x] Error logging ke console/server log
+- [x] Rate limiting: max 5 request per menit per IP (optional, bisa pakai simple in-memory atau Vercel KV)
+- [x] Manual test end-to-end: submit form → cek database → verify data tersimpan
 
 ---
 
 ### VARCA-010: API Routes — Projects CRUD (Admin)
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -201,20 +201,20 @@ REST API untuk manajemen project di admin panel.
 
 **Acceptance Criteria:**
 
-- [ ] `GET /api/projects` — list semua project (admin only)
-- [ ] `GET /api/projects/[id]` — detail project
-- [ ] `POST /api/projects` — create project (admin only)
-- [ ] `PUT /api/projects/[id]` — update project
-- [ ] `DELETE /api/projects/[id]` — soft delete (set status = archived)
-- [ ] Semua route protected dengan auth check
-- [ ] Validasi input dengan Zod
-- [ ] Slug auto-generate dari title jika tidak disediakan
+- [x] `GET /api/projects` — list semua project (admin only)
+- [x] `GET /api/projects/[id]` — detail project
+- [x] `POST /api/projects` — create project (admin only)
+- [x] `PUT /api/projects/[id]` — update project
+- [x] `DELETE /api/projects/[id]` — soft delete (set status = archived)
+- [x] Semua route protected dengan auth check
+- [x] Validasi input dengan Zod
+- [x] Slug auto-generate dari title jika tidak disediakan
 
 ---
 
 ### VARCA-011: API Routes — Services CRUD (Admin)
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -222,18 +222,18 @@ REST API untuk manajemen layanan dan harga dummy.
 
 **Acceptance Criteria:**
 
-- [ ] `GET /api/services` — list services (public, untuk landing page)
-- [ ] `GET /api/services/[id]` — detail service
-- [ ] `POST /api/services` — create service (admin only)
-- [ ] `PUT /api/services/[id]` — update service
-- [ ] `DELETE /api/services/[id]` — soft delete
-- [ ] Admin routes protected, public route tidak perlu auth
+- [x] `GET /api/services` — list services (public, untuk landing page)
+- [x] `GET /api/services/[id]` — detail service
+- [x] `POST /api/services` — create service (admin only)
+- [x] `PUT /api/services/[id]` — update service
+- [x] `DELETE /api/services/[id]` — soft delete
+- [x] Admin routes protected, public route tidak perlu auth
 
 ---
 
 ### VARCA-012: API Routes — Inquiries Management (Admin)
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -241,11 +241,11 @@ API untuk admin melihat dan mengubah status inquiry.
 
 **Acceptance Criteria:**
 
-- [ ] `GET /api/inquiries` — list semua inquiry dengan pagination (admin only)
-- [ ] `GET /api/inquiries/[id]` — detail inquiry
-- [ ] `PATCH /api/inquiries/[id]` — update status inquiry (new → in_progress → closed)
-- [ ] Query params untuk filter by status
-- [ ] Sort by created_at desc default
+- [x] `GET /api/inquiries` — list semua inquiry dengan pagination (admin only)
+- [x] `GET /api/inquiries/[id]` — detail inquiry
+- [x] `PATCH /api/inquiries/[id]` — update status inquiry (new → in_progress → closed)
+- [x] Query params untuk filter by status
+- [x] Sort by created_at desc default
 
 ---
 
@@ -253,7 +253,7 @@ API untuk admin melihat dan mengubah status inquiry.
 
 ### VARCA-013: Admin Dashboard — Layout & Navigation
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -261,18 +261,18 @@ Layout admin panel dengan sidebar navigation dan header.
 
 **Acceptance Criteria:**
 
-- [ ] Route `/admin` dengan layout terpisah dari landing page
-- [ ] Sidebar dengan menu: Dashboard, Inquiries, Projects, Services
-- [ ] Header dengan user info dan tombol logout
-- [ ] Responsive: sidebar jadi drawer pada mobile
-- [ ] Breadcrumb atau page title dinamis
-- [ ] Redirect ke `/admin/login` jika belum auth
+- [x] Route `/admin` dengan layout terpisah dari landing page
+- [x] Sidebar dengan menu: Dashboard, Inquiries, Projects, Services
+- [x] Header dengan user info dan tombol logout
+- [x] Responsive: sidebar jadi drawer pada mobile
+- [x] Breadcrumb atau page title dinamis
+- [x] Redirect ke `/admin/login` jika belum auth
 
 ---
 
 ### VARCA-014: Admin Dashboard — Inquiry Management UI
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -280,19 +280,19 @@ Halaman manajemen inquiry dengan tabel, filter, dan detail view.
 
 **Acceptance Criteria:**
 
-- [ ] Tabel inquiry dengan kolom: Nama, Email, Layanan, Budget, Status, Tanggal
-- [ ] Pagination (10 per page)
-- [ ] Filter by status (dropdown)
-- [ ] Sort by tanggal
-- [ ] Action: ubah status via dropdown inline atau modal
-- [ ] Detail view modal/drawer dengan semua field inquiry
-- [ ] Search by nama atau email
+- [x] Tabel inquiry dengan kolom: Nama, Email, Layanan, Budget, Status, Tanggal
+- [x] Pagination (10 per page)
+- [x] Filter by status (dropdown)
+- [x] Sort by tanggal
+- [x] Action: ubah status via dropdown inline atau modal
+- [x] Detail view modal/drawer dengan semua field inquiry
+- [x] Search by nama atau email
 
 ---
 
 ### VARCA-015: Admin Dashboard — Project Management UI
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -300,18 +300,18 @@ CRUD interface untuk mengelola project portofolio.
 
 **Acceptance Criteria:**
 
-- [ ] Tabel project dengan kolom: Judul, Status, Featured, Tanggal
-- [ ] Button "Tambah Project" → modal form
-- [ ] Form fields: Judul, Slug (auto), Deskripsi, Thumbnail URL, Tech Stack (comma separated), Demo URL, Repo URL, Status, Featured (checkbox)
-- [ ] Edit project via modal
-- [ ] Soft delete dengan konfirmasi dialog
-- [ ] Image preview untuk thumbnail URL
+- [x] Tabel project dengan kolom: Judul, Status, Featured, Tanggal
+- [x] Button "Tambah Project" → modal form
+- [x] Form fields: Judul, Slug (auto), Deskripsi, Thumbnail URL, Tech Stack (comma separated), Demo URL, Repo URL, Status, Featured (checkbox)
+- [x] Edit project via modal
+- [x] Soft delete dengan konfirmasi dialog
+- [x] Image preview untuk thumbnail URL
 
 ---
 
 ### VARCA-016: Admin Dashboard — Services Management UI
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -319,10 +319,10 @@ CRUD interface untuk mengelola layanan dan harga.
 
 **Acceptance Criteria:**
 
-- [ ] Tabel services dengan kolom: Nama, Harga Mulai, Status
-- [ ] Form: Nama, Slug, Deskripsi, Fitur (textarea, satu per baris), Harga Mulai, Mata Uang, Status, Urutan
-- [ ] Edit dan delete dengan konfirmasi
-- [ ] Harga ditampilkan dalam format IDR
+- [x] Tabel services dengan kolom: Nama, Harga Mulai, Status
+- [x] Form: Nama, Slug, Deskripsi, Fitur (textarea, satu per baris), Harga Mulai, Mata Uang, Status, Urutan
+- [x] Edit dan delete dengan konfirmasi
+- [x] Harga ditampilkan dalam format IDR
 
 ---
 
@@ -330,7 +330,7 @@ CRUD interface untuk mengelola layanan dan harga.
 
 ### VARCA-017: SEO Optimization
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -338,18 +338,18 @@ Implementasi metadata, sitemap, dan structured data.
 
 **Acceptance Criteria:**
 
-- [ ] Metadata unik per halaman (title, description, og:image)
-- [ ] `sitemap.ts` atau `sitemap.xml` otomatis
-- [ ] `robots.txt`
-- [ ] JSON-LD structured data untuk Organization dan WebSite di landing page
-- [ ] Canonical URL tags
-- [ ] Favicon dan Open Graph image default
+- [x] Metadata unik per halaman (title, description, og:image)
+- [x] `sitemap.ts` atau `sitemap.xml` otomatis
+- [x] `robots.txt`
+- [x] JSON-LD structured data untuk Organization dan WebSite di landing page
+- [x] Canonical URL tags
+- [x] Favicon dan Open Graph image default
 
 ---
 
 ### VARCA-018: Responsive Design & Accessibility Audit
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** S
 
 **Description:**  
@@ -357,19 +357,19 @@ Audit dan perbaikan responsive design serta accessibility.
 
 **Acceptance Criteria:**
 
-- [ ] Semua halaman terlihat baik di mobile (320px), tablet (768px), dan desktop (1440px)
-- [ ] Lighthouse Accessibility score ≥ 90
-- [ ] Semua gambar punya alt text
-- [ ] Semua form input punya label terasosiasi
-- [ ] Keyboard navigation berfungsi di semua interactive element
-- [ ] Focus indicators visible
-- [ ] Warna kontras memenuhi WCAG AA
+- [x] Semua halaman terlihat baik di mobile (320px), tablet (768px), dan desktop (1440px)
+- [x] Lighthouse Accessibility score ≥ 90
+- [x] Semua gambar punya alt text
+- [x] Semua form input punya label terasosiasi
+- [x] Keyboard navigation berfungsi di semua interactive element
+- [x] Focus indicators visible
+- [x] Warna kontras memenuhi WCAG AA
 
 ---
 
 ### VARCA-019: E2E Testing & Form Failure Path
 
-**Status:** MVP  
+**Status:** ✅ Done  
 **Complexity:** M
 
 **Description:**  
@@ -377,19 +377,19 @@ Manual end-to-end testing terutama untuk inquiry form termasuk failure path.
 
 **Acceptance Criteria:**
 
-- [ ] Test happy path: isi form valid → submit → success message → cek database data masuk
-- [ ] Test validation error: isi form invalid → submit → error message muncul → data tidak masuk DB
-- [ ] Test server error: simulasikan DB down/unreachable → submit → error message muncul → user mendapat feedback
-- [ ] Test admin login: credential valid → masuk dashboard → credential invalid → error message
-- [ ] Test admin CRUD: create project → verify di landing page → edit → verify update → archive → verify hilang
-- [ ] Build passes tanpa error (`next build`)
-- [ ] Lint passes tanpa error (`next lint`)
+- [x] Test happy path: isi form valid → submit → success message → cek database data masuk
+- [x] Test validation error: isi form invalid → submit → error message muncul → data tidak masuk DB
+- [x] Test server error: simulasikan DB down/unreachable → submit → error message muncul → user mendapat feedback
+- [x] Test admin login: credential valid → masuk dashboard → credential invalid → error message
+- [x] Test admin CRUD: create project → verify di landing page → edit → verify update → archive → verify hilang
+- [x] Build passes tanpa error (`next build`)
+- [x] Lint passes tanpa error (`next lint`)
 
 ---
 
 ### VARCA-020: Vercel Deployment & Environment Setup
 
-**Status:** MVP  
+**Status:** ⚠️ Partial (butuh akun Vercel user)  
 **Complexity:** S
 
 **Description:**  
