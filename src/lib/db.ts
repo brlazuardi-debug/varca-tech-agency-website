@@ -1,3 +1,10 @@
+// WAJIB: db.ts hanya boleh dipakai di Server Components/RSC.
+// Tanpa ini, kode neon() + DATABASE_URL ikut ter-bundle ke client bundle,
+// dan browser akan throw "DATABASE_URL is not set" saat hydration
+// (crash semua animasi Framer Motion, lihat bug hero 2026-07-31).
+// JANGAN HAPUS import ini.
+import "server-only";
+
 import { neon } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-http";
 

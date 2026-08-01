@@ -109,7 +109,7 @@ export function Navbar() {
             );
           })}
           <div className="ml-2">
-            <Button size="sm" render={<a href="#contact" />}>
+            <Button size="sm" nativeButton={false} render={<a href="#contact" />}>
               Hubungi Kami
             </Button>
           </div>
@@ -193,6 +193,7 @@ export function Navbar() {
                 <Button
                   size="lg"
                   className="mt-3 w-full"
+                  nativeButton={false}
                   render={<a href="#contact" onClick={() => setOpen(false)} />}
                 >
                   Hubungi Kami
