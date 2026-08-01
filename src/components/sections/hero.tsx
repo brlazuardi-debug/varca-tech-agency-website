@@ -214,10 +214,10 @@ export function Hero() {
 
           {/* CTA */}
           <motion.div variants={itemFast} className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Button size="lg" render={<a href="#contact" />}>
+            <Button size="lg" nativeButton={false} render={<a href="#contact" />}>
               Mulai Proyek <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
-            <Button size="lg" variant="outline" render={<a href="#portfolio" />}>
+            <Button size="lg" variant="outline" nativeButton={false} render={<a href="#portfolio" />}>
               Lihat Portfolio
             </Button>
           </motion.div>

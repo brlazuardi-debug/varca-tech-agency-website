@@ -1,3 +1,8 @@
+// WAJIB: auth.ts memakai db() yang server-only (credentials provider membaca users).
+// Tanpa ini, signOut/auth ikut ter-bundle ke client dan menarik db.ts ke client bundle.
+// JANGAN HAPUS.
+import "server-only";
+
 import { eq } from "drizzle-orm";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";

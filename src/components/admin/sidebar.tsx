@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { FolderKanban, LayoutDashboard, LogOut, Mail, Rocket } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { signOut } from "@/lib/auth";
+import { signOut } from "@/app/admin/actions";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -68,7 +68,7 @@ export function AdminSidebar() {
       {/* Bottom — logout */}
       <div className="border-t border-white/8 p-3">
         <button
-          onClick={() => signOut({ redirectTo: "/" })}
+          onClick={() => signOut()}
           className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/40 transition-colors hover:bg-white/5 hover:text-white/70"
         >
           <LogOut className="h-4 w-4 shrink-0 text-white/30 group-hover:text-white/50" />
