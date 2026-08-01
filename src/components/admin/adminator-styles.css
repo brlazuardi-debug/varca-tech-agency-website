@@ -1,0 +1,204 @@
+/* ============================================================
+   Adminator-inspired design system — ported to Tailwind-compatible
+   plain CSS. Scoped to .admin-shell so it never leaks into the
+   public site. Tokens mirror Adminator 2026 (_tokens.scss).
+   ============================================================ */
+
+.admin-shell {
+  /* Adminator light tokens */
+  --adm-bg-body: #f0f4f8;
+  --adm-bg-card: #ffffff;
+  --adm-bg-hover: #f8fafc;
+  --adm-bg-muted: #f1f5f9;
+  --adm-t-base: #1e293b;
+  --adm-t-muted: #64748b;
+  --adm-t-light: #94a3b8;
+  --adm-border: #e4e8ef;
+  --adm-primary: #2563eb;
+  --adm-primary-soft: #eff6ff;
+  --adm-success: #10b981;
+  --adm-success-soft: #ecfdf5;
+  --adm-warning: #f59e0b;
+  --adm-warning-soft: #fffbeb;
+  --adm-danger: #ef4444;
+  --adm-danger-soft: #fef2f2;
+  --adm-info: #0ea5e9;
+  --adm-info-soft: #f0f9ff;
+  --adm-purple: #8b5cf6;
+  --adm-purple-soft: #f5f3ff;
+  --adm-shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
+  --adm-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.05);
+}
+
+/* Hero (dashboard header) */
+.admin-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.admin-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--adm-t-light);
+  margin-bottom: 0.4rem;
+}
+.admin-hero-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--adm-t-base);
+  margin: 0;
+}
+.admin-hero-title .accent {
+  color: var(--adm-primary);
+}
+.admin-hero-sub {
+  margin-top: 0.35rem;
+  color: var(--adm-t-muted);
+  font-size: 0.875rem;
+  max-width: 40rem;
+}
+.admin-hero-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* KPI cards */
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 640px) {
+  .admin-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .admin-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.admin-kpi-card {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.15rem;
+  box-shadow: var(--adm-shadow-card);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.admin-kpi-card:hover {
+  box-shadow: var(--adm-shadow-lg);
+  transform: translateY(-1px);
+}
+.admin-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.admin-kpi-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.admin-kpi-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.6rem;
+}
+.admin-kpi-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.admin-kpi-icon.success { background: var(--adm-success-soft); color: var(--adm-success); }
+.admin-kpi-icon.danger  { background: var(--adm-danger-soft); color: var(--adm-danger); }
+.admin-kpi-icon.purple  { background: var(--adm-purple-soft); color: var(--adm-purple); }
+.admin-kpi-icon.primary { background: var(--adm-primary-soft); color: var(--adm-primary); }
+.admin-kpi-icon.info    { background: var(--adm-info-soft); color: var(--adm-info); }
+.admin-kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--adm-t-muted);
+}
+.admin-kpi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 999px;
+}
+.admin-kpi-pill svg { width: 0.7rem; height: 0.7rem; }
+.admin-kpi-pill.up    { background: var(--adm-success-soft); color: var(--adm-success); }
+.admin-kpi-pill.down  { background: var(--adm-danger-soft); color: var(--adm-danger); }
+.admin-kpi-pill.flat  { background: var(--adm-bg-muted); color: var(--adm-t-muted); }
+.admin-kpi-pill.info  { background: var(--adm-info-soft); color: var(--adm-info); }
+.admin-kpi-value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--adm-t-base);
+  line-height: 1.1;
+}
+.admin-kpi-value sup {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--adm-t-light);
+  margin-left: 0.1rem;
+}
+.admin-kpi-compare {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--adm-t-light);
+  margin-top: 0.35rem;
+}
+.admin-kpi-compare svg { width: 0.75rem; height: 0.75rem; }
+.admin-kpi-compare svg.up { color: var(--adm-success); }
+.admin-kpi-compare svg.down { color: var(--adm-danger); }
+.admin-kpi-compare svg.flat { color: var(--adm-t-light); }
+.admin-kpi-compare strong { color: var(--adm-t-muted); font-weight: 600; }
+.admin-kpi-compare .sep { color: var(--adm-border); }
+
+/* Chart cards */
+.admin-chart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 900px) {
+  .admin-chart-grid { grid-template-columns: 2fr 1fr; }
+}
+.admin-card {
+  background: var(--adm-bg-card);
+  border: 1px solid var(--adm-border);
+  border-radius: 0.75rem;
+  box-shadow: var(--adm-shadow-card);
+  padding: 1.1rem 1.15rem;
+}
+.admin-card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--adm-t-base);
+  margin-bottom: 0.9rem;
+}
+.admin-chart-wrap {
+  position: relative;
+  height: 260px;
+}
+.admin-chart-wrap.tall { height: 300px; }
+
+/* Recent table (Adminator .table-ish) */
+.admin-table-card { padding: 0; overflow: hidden; }
+.admin-table-scroll { overflow-x: auto; }
