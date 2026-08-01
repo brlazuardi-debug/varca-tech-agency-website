@@ -1,9 +1,17 @@
-import { count, desc, eq } from "drizzle-orm";
-import { FolderKanban, Mail, Rocket, Users } from "lucide-react";
+import { count, desc, eq, sql } from "drizzle-orm";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  CalendarDays,
+  FolderKanban,
+  Mail,
+  Minus,
+  Rocket,
+  Users,
+} from "lucide-react";
 
 import { db } from "@/lib/db";
 import { inquiries, projects, services, teamMembers } from "@/db/schema";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -14,6 +22,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Link from "next/link";
+import {
+  AdminDoughnutChart,
+  AdminLineChart,
+} from "@/components/admin/admin-charts";
 
 const statusStyles: Record<string, string> = {
   active: "bg-green-500/10 text-green-600 border border-green-500/20",
@@ -26,70 +38,193 @@ const statusStyles: Record<string, string> = {
   closed: "bg-muted text-muted-foreground",
 };
 
-const statColors = [
-  "bg-primary/10 text-primary border border-primary/20",
-  "bg-green-500/10 text-green-600 border border-green-500/20",
-  "bg-purple-500/10 text-purple-600 border border-purple-500/20",
-  "bg-amber-500/10 text-amber-600 border border-amber-500/20",
-];
-
 export default async function DashboardPage() {
-  const [[inqCount], [projCount], [servCount], [teamCount], recentInquiries] = await Promise.all([
-    db().select({ value: count() }).from(inquiries),
-    db().select({ value: count() }).from(projects).where(eq(projects.status, "published")),
-    db().select({ value: count() }).from(services).where(eq(services.status, "active")),
-    db().select({ value: count() }).from(teamMembers),
-    db()
-      .select({ inquiry: inquiries, serviceName: services.name })
-      .from(inquiries)
-      .leftJoin(services, eq(inquiries.serviceId, services.id))
-      .orderBy(desc(inquiries.createdAt))
-      .limit(5),
-  ]);
+  const [inqCountRow, projCountRow, servCountRow, teamCountRow, recentInquiries, statusBreakdown, weekly] =
+    await Promise.all([
+      db().select({ value: count() }).from(inquiries),
+      db().select({ value: count() }).from(projects).where(eq(projects.status, "published")),
+      db().select({ value: count() }).from(services).where(eq(services.status, "active")),
+      db().select({ value: count() }).from(teamMembers),
+      db()
+        .select({ inquiry: inquiries, serviceName: services.name })
+        .from(inquiries)
+        .leftJoin(services, eq(inquiries.serviceId, services.id))
+        .orderBy(desc(inquiries.createdAt))
+        .limit(5),
+      db()
+        .select({
+          status: inquiries.status,
+          value: count(),
+        })
+        .from(inquiries)
+        .groupBy(inquiries.status),
+      db()
+        .select({
+          day: sql<string>`to_char(date_trunc('day', ${inquiries.createdAt}), 'Dy')`,
+          value: count(),
+        })
+        .from(inquiries)
+        .where(
+          sql`${inquiries.createdAt} >= date_trunc('week', now())`
+        )
+        .groupBy(sql`date_trunc('day', ${inquiries.createdAt})`),
+    ]);
 
-  const stats = [
-    { label: "Total Inquiries", value: inqCount.value, icon: Mail },
-    { label: "Proyek Published", value: projCount.value, icon: FolderKanban },
-    { label: "Layanan Aktif", value: servCount.value, icon: Rocket },
-    { label: "Anggota Tim", value: teamCount.value, icon: Users },
+  const totalInquiries = inqCountRow[0]?.value ?? 0;
+  const totalProjects = projCountRow[0]?.value ?? 0;
+  const totalServices = servCountRow[0]?.value ?? 0;
+  const totalTeam = teamCountRow[0]?.value ?? 0;
+
+  const dateFmt = new Intl.DateTimeFormat("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  const kpis = [
+    {
+      label: "Total Inquiries",
+      value: totalInquiries.toLocaleString("id-ID"),
+      icon: Mail,
+      tone: "success",
+      pill: { text: `${totalInquiries > 0 ? "+" : ""}${totalInquiries}`, dir: "up" },
+      compare: "sepanjang waktu",
+    },
+    {
+      label: "Proyek Published",
+      value: totalProjects.toLocaleString("id-ID"),
+      icon: FolderKanban,
+      tone: "primary",
+      pill: { text: "live", dir: "info" },
+      compare: "di portfolio",
+    },
+    {
+      label: "Layanan Aktif",
+      value: totalServices.toLocaleString("id-ID"),
+      icon: Rocket,
+      tone: "purple",
+      pill: { text: "active", dir: "flat" },
+      compare: "di landing page",
+    },
+    {
+      label: "Anggota Tim",
+      value: totalTeam.toLocaleString("id-ID"),
+      icon: Users,
+      tone: "danger",
+      pill: { text: "aktif", dir: "flat" },
+      compare: "di halaman team",
+    },
   ];
 
+  const statusLabels: Record<string, string> = {
+    new: "Baru",
+    contacted: "Dihubungi",
+    closed: "Ditutup",
+  };
+  const donut = statusBreakdown.map((r) => ({
+    label: statusLabels[r.status] ?? r.status,
+    value: r.value,
+  }));
+
+  const dayOrder = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
+  const weeklyMap = new Map(weekly.map((r) => [r.day, r.value]));
+  const lineLabels = dayOrder;
+  const lineValues = dayOrder.map((d) => weeklyMap.get(d) ?? 0);
+
   return (
-    <div className="space-y-8">
-      {/* Page header */}
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Dashboard</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Ringkasan aktivitas platform Varca Tech.
-        </p>
-      </div>
+    <div className="admin-shell">
+      {/* HERO — Adminator style */}
+      <section className="admin-hero">
+        <div>
+          <span className="admin-eyebrow">{dateFmt.format(new Date())}</span>
+          <h1 className="admin-hero-title">
+            Welcome back, <span className="accent">Admin</span>
+          </h1>
+          <p className="admin-hero-sub">
+            {totalInquiries} inquiry total, {totalProjects} proyek published,{" "}
+            {totalServices} layanan aktif. Pantau aktivitas platform Varca Tech di sini.
+          </p>
+        </div>
+        <div className="admin-hero-actions">
+          <Link
+            href="/admin/inquiries"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+          >
+            <Mail className="h-4 w-4" />
+            Inquiries
+          </Link>
+          <Link
+            href="/admin/projects"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover"
+          >
+            <FolderKanban className="h-4 w-4" />
+            Kelola Proyek
+          </Link>
+        </div>
+      </section>
 
-      {/* Stats grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((s, i) => (
-          <Card key={s.label} className="shadow-card">
-            <CardContent className="flex items-center gap-4 p-5">
-              <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${statColors[i]}`}>
-                <s.icon className="h-5 w-5" />
+      {/* KPI GRID — Adminator style */}
+      <section className="admin-kpi-grid" aria-label="Metrik utama">
+        {kpis.map((k) => (
+          <article key={k.label} className="admin-kpi-card">
+            <div className="admin-kpi-top">
+              <div className="admin-kpi-identity">
+                <div className={`admin-kpi-icon ${k.tone}`}>
+                  <k.icon />
+                </div>
+                <div className="admin-kpi-label">{k.label}</div>
               </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">{s.value}</p>
-                <p className="text-sm text-muted-foreground">{s.label}</p>
-              </div>
-            </CardContent>
-          </Card>
+              <span className={`admin-kpi-pill ${k.pill.dir}`}>
+                {k.pill.dir === "up" ? (
+                  <ArrowUpRight />
+                ) : k.pill.dir === "down" ? (
+                  <ArrowDownRight />
+                ) : (
+                  <Minus />
+                )}
+                {k.pill.text}
+              </span>
+            </div>
+            <div className="admin-kpi-value">{k.value}</div>
+            <div className="admin-kpi-compare">
+              <span>{k.compare}</span>
+            </div>
+          </article>
         ))}
-      </div>
+      </section>
 
-      {/* Recent inquiries */}
-      <Card className="shadow-card">
-        <CardHeader className="flex flex-row items-center justify-between border-b border-border/50 pb-4">
-          <CardTitle className="text-base font-semibold text-foreground">Inquiry Terbaru</CardTitle>
-          <Link href="/admin/inquiries" className="text-sm font-medium text-primary hover:underline">
+      {/* CHARTS — Adminator style */}
+      <section className="admin-chart-grid">
+        <div className="admin-card">
+          <div className="admin-card-title">Inquiry Minggu Ini</div>
+          <div className="admin-chart-wrap">
+            <AdminLineChart labels={lineLabels} values={lineValues} />
+          </div>
+        </div>
+        <div className="admin-card">
+          <div className="admin-card-title">Status Inquiry</div>
+          <div className="admin-chart-wrap">
+            <AdminDoughnutChart
+              labels={donut.map((d) => d.label)}
+              values={donut.map((d) => d.value)}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* RECENT INQUIRIES */}
+      <div className="admin-card admin-table-card">
+        <div className="flex items-center justify-between px-5 pb-3 pt-4">
+          <div className="admin-card-title !mb-0">Inquiry Terbaru</div>
+          <Link
+            href="/admin/inquiries"
+            className="text-sm font-medium text-primary hover:underline"
+          >
             Lihat semua →
           </Link>
-        </CardHeader>
-        <CardContent className="pt-5">
+        </div>
+        <div className="admin-table-scroll">
           <Table>
             <TableHeader>
               <TableRow className="hover:bg-transparent">
@@ -102,7 +237,7 @@ export default async function DashboardPage() {
             <TableBody>
               {recentInquiries.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={4} className="text-center text-muted-foreground py-8">
+                  <TableCell colSpan={4} className="py-8 text-center text-muted-foreground">
                     Belum ada inquiry.
                   </TableCell>
                 </TableRow>
@@ -117,18 +252,21 @@ export default async function DashboardPage() {
                     </Badge>
                   </TableCell>
                   <TableCell className="text-muted-foreground">
-                    {new Date(i.createdAt).toLocaleDateString("id-ID", {
-                      day: "numeric",
-                      month: "short",
-                      year: "numeric",
-                    })}
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarDays className="h-3.5 w-3.5" />
+                      {new Date(i.createdAt).toLocaleDateString("id-ID", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })}
+                    </span>
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }
