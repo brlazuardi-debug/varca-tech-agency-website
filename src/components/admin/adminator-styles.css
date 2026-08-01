@@ -30,6 +30,32 @@
   --adm-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.05);
 }
 
+/* Dark mode — tokens follow site .dark class */
+.dark .admin-shell {
+  --adm-bg-body: #0b1120;
+  --adm-bg-card: #141b2d;
+  --adm-bg-hover: #1c2438;
+  --adm-bg-muted: #1a2237;
+  --adm-t-base: #f1f5f9;
+  --adm-t-muted: #94a3b8;
+  --adm-t-light: #64748b;
+  --adm-border: #222c42;
+  --adm-primary: #60a5fa;
+  --adm-primary-soft: #0f2847;
+  --adm-success: #34d399;
+  --adm-success-soft: #0f2a20;
+  --adm-warning: #fbbf24;
+  --adm-warning-soft: #2b1f08;
+  --adm-danger: #f87171;
+  --adm-danger-soft: #2b1414;
+  --adm-info: #38bdf8;
+  --adm-info-soft: #0d2232;
+  --adm-purple: #a78bfa;
+  --adm-purple-soft: #1e1a2c;
+  --adm-shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.25);
+  --adm-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
 /* Hero (dashboard header) */
 .admin-hero {
   display: flex;
@@ -113,6 +139,7 @@
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 0.6rem;
+  flex-shrink: 0;
 }
 .admin-kpi-icon svg {
   width: 1.05rem;
@@ -136,6 +163,8 @@
   font-weight: 700;
   padding: 0.18rem 0.45rem;
   border-radius: 999px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 .admin-kpi-pill svg { width: 0.7rem; height: 0.7rem; }
 .admin-kpi-pill.up    { background: var(--adm-success-soft); color: var(--adm-success); }
@@ -143,11 +172,12 @@
 .admin-kpi-pill.flat  { background: var(--adm-bg-muted); color: var(--adm-t-muted); }
 .admin-kpi-pill.info  { background: var(--adm-info-soft); color: var(--adm-info); }
 .admin-kpi-value {
-  font-size: 1.7rem;
+  font-size: 1.85rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--adm-t-base);
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 .admin-kpi-value sup {
   font-size: 0.85rem;
@@ -202,3 +232,12 @@
 /* Recent table (Adminator .table-ish) */
 .admin-table-card { padding: 0; overflow: hidden; }
 .admin-table-scroll { overflow-x: auto; }
+.admin-table-scroll table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion — kill hover lift for vestibular users */
+@media (prefers-reduced-motion: reduce) {
+  .admin-kpi-card { transition: none; }
+  .admin-kpi-card:hover { transform: none; }
+}

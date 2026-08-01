@@ -42,6 +42,25 @@ const TOKENS = {
   textMuted: "#64748b",
 };
 
+// Read actual theme tokens from the .admin-shell CSS vars at render time.
+function themeTokens() {
+  const el = document.querySelector(".admin-shell");
+  if (!el) return TOKENS;
+  const cs = getComputedStyle(el);
+  const v = (name: string, fallback: string) =>
+    cs.getPropertyValue(name).trim() || fallback;
+  return {
+    primary: v("--adm-primary", TOKENS.primary),
+    primarySoft: v("--adm-primary", TOKENS.primary) + "22",
+    success: v("--adm-success", TOKENS.success),
+    danger: v("--adm-danger", TOKENS.danger),
+    purple: v("--adm-purple", TOKENS.purple),
+    info: v("--adm-info", TOKENS.info),
+    border: v("--adm-border", TOKENS.border),
+    textMuted: v("--adm-t-muted", TOKENS.textMuted),
+  };
+}
+
 export function AdminLineChart({
   labels,
   values,
@@ -53,56 +72,75 @@ export function AdminLineChart({
 
   useEffect(() => {
     if (!ref.current) return;
-    const chart = new ChartJS(ref.current, {
-      type: "line",
-      data: {
-        labels,
-        datasets: [
-          {
-            label: "Inquiries",
-            data: values,
-            borderColor: TOKENS.primary,
-            backgroundColor: TOKENS.primarySoft,
-            fill: true,
-            tension: 0.35,
-            pointRadius: 3,
-            pointBackgroundColor: TOKENS.primary,
-            borderWidth: 2,
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: "#1e293b",
-            titleFont: { weight: 600 },
-            bodyFont: { size: 12 },
-            padding: 10,
-            cornerRadius: 8,
-          },
+    const render = () => {
+      if (!ref.current) return;
+      const t = themeTokens();
+      return new ChartJS(ref.current, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Inquiries",
+              data: values,
+              borderColor: t.primary,
+              backgroundColor: t.primarySoft,
+              fill: true,
+              tension: 0.35,
+              pointRadius: 3,
+              pointBackgroundColor: t.primary,
+              borderWidth: 2,
+            },
+          ],
         },
-        scales: {
-          x: {
-            grid: { display: false },
-            border: { color: TOKENS.border },
-            ticks: { color: TOKENS.textMuted, font: { size: 11 } },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: "#1e293b",
+              titleFont: { weight: 600 },
+              bodyFont: { size: 12 },
+              padding: 10,
+              cornerRadius: 8,
+            },
           },
-          y: {
-            grid: { color: TOKENS.border },
-            border: { display: false },
-            ticks: {
-              color: TOKENS.textMuted,
-              font: { size: 11 },
-              precision: 0,
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: t.border },
+              ticks: { color: t.textMuted, font: { size: 11 } },
+            },
+            y: {
+              grid: { color: t.border },
+              border: { display: false },
+              ticks: {
+                color: t.textMuted,
+                font: { size: 11 },
+                precision: 0,
+              },
             },
           },
         },
-      },
+      });
+    };
+
+    let chart = render();
+    if (!chart) return;
+    // Re-render when theme toggles (html[class] switches .dark)
+    const observer = new MutationObserver(() => {
+      chart?.destroy();
+      chart = render() ?? undefined;
     });
-    return () => chart.destroy();
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => {
+      observer.disconnect();
+      chart?.destroy();
+    };
   }, [labels, values]);
 
   return <canvas ref={ref} />;
@@ -119,50 +157,68 @@ export function AdminDoughnutChart({
 
   useEffect(() => {
     if (!ref.current) return;
-    const chart = new ChartJS(ref.current, {
-      type: "doughnut",
-      data: {
-        labels,
-        datasets: [
-          {
-            data: values,
-            backgroundColor: [
-              TOKENS.primary,
-              TOKENS.success,
-              TOKENS.purple,
-              TOKENS.info,
-              TOKENS.danger,
-            ],
-            borderWidth: 0,
-            hoverOffset: 6,
-          },
-        ],
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        cutout: "68%",
-        plugins: {
-          legend: {
-            position: "bottom",
-            labels: {
-              color: TOKENS.textMuted,
-              font: { size: 11 },
-              boxWidth: 10,
-              boxHeight: 10,
-              padding: 12,
+    const render = () => {
+      if (!ref.current) return;
+      const t = themeTokens();
+      return new ChartJS(ref.current, {
+        type: "doughnut",
+        data: {
+          labels,
+          datasets: [
+            {
+              data: values,
+              backgroundColor: [
+                t.primary,
+                t.success,
+                t.purple,
+                t.info,
+                t.danger,
+              ],
+              borderWidth: 0,
+              hoverOffset: 6,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "68%",
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                color: t.textMuted,
+                font: { size: 11 },
+                boxWidth: 10,
+                boxHeight: 10,
+                padding: 12,
+              },
+            },
+            tooltip: {
+              backgroundColor: "#1e293b",
+              bodyFont: { size: 12 },
+              padding: 10,
+              cornerRadius: 8,
             },
           },
-          tooltip: {
-            backgroundColor: "#1e293b",
-            bodyFont: { size: 12 },
-            padding: 10,
-            cornerRadius: 8,
-          },
         },
-      },
+      });
+    };
+
+    let chart = render();
+    if (!chart) return;
+    const observer = new MutationObserver(() => {
+      chart?.destroy();
+      chart = render() ?? undefined;
     });
-    return () => chart.destroy();
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => {
+      observer.disconnect();
+      chart?.destroy();
+    };
   }, [labels, values]);
 
   return <canvas ref={ref} />;

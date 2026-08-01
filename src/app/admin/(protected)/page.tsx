@@ -131,6 +131,8 @@ export default async function DashboardPage() {
   const weeklyMap = new Map(weekly.map((r) => [r.day, r.value]));
   const lineLabels = dayOrder;
   const lineValues = dayOrder.map((d) => weeklyMap.get(d) ?? 0);
+  const hasWeekly = lineValues.some((v) => v > 0);
+  const hasStatus = donut.some((d) => d.value > 0);
 
   return (
     <div className="admin-shell">
@@ -149,7 +151,7 @@ export default async function DashboardPage() {
         <div className="admin-hero-actions">
           <Link
             href="/admin/inquiries"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground shadow-soft transition-colors hover:bg-muted"
           >
             <Mail className="h-4 w-4" />
             Inquiries
@@ -199,16 +201,38 @@ export default async function DashboardPage() {
         <div className="admin-card">
           <div className="admin-card-title">Inquiry Minggu Ini</div>
           <div className="admin-chart-wrap">
-            <AdminLineChart labels={lineLabels} values={lineValues} />
+            {hasWeekly ? (
+              <AdminLineChart labels={lineLabels} values={lineValues} />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
+                  <CalendarDays className="h-5 w-5 text-muted-foreground" />
+                </div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Belum ada inquiry minggu ini
+                </p>
+              </div>
+            )}
           </div>
         </div>
         <div className="admin-card">
           <div className="admin-card-title">Status Inquiry</div>
           <div className="admin-chart-wrap">
-            <AdminDoughnutChart
-              labels={donut.map((d) => d.label)}
-              values={donut.map((d) => d.value)}
-            />
+            {hasStatus ? (
+              <AdminDoughnutChart
+                labels={donut.map((d) => d.label)}
+                values={donut.map((d) => d.value)}
+              />
+            ) : (
+              <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
+                  <Mail className="h-5 w-5 text-muted-foreground" />
+                </div>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Belum ada data status
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>

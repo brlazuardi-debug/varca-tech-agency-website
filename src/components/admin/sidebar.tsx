@@ -18,7 +18,7 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-foreground md:flex">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-foreground md:flex dark:bg-[#141b2d] dark:border-r dark:border-white/8">
       {/* Top accent line */}
       <div className="h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
 
@@ -29,7 +29,7 @@ export function AdminSidebar() {
             V
           </span>
           <span className="text-base font-bold text-white">
-            Varca<span className="text-primary">Tech</span>
+            Varca<span className="text-primary dark:text-primary">Tech</span>
           </span>
         </Link>
       </div>
