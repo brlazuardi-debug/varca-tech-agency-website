@@ -29,7 +29,7 @@ export async function Contact() {
               Konsultasi gratis. Tanpa komitmen.
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
-              Ceritakan apa yang ingin Anda bangun. Tim kami siap membantu memberikan solusi teknis terbaik.
+              Ceritakan apa yang ingin Anda bangun. Kami akan beri gambaran teknis dan anggarannya secara jujur.
             </p>
           </div>
 

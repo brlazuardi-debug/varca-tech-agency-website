@@ -130,7 +130,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
           </div>
           <div>
             <Label htmlFor="budget" className="mb-2 block text-sm font-semibold text-foreground">
-              Budget Range
+              Kisaran Budget
             </Label>
             <select
               id="budget"
@@ -217,7 +217,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
         <div>
           <h3 className="text-2xl font-bold text-foreground">Hubungi Kami</h3>
           <p className="mt-2 leading-relaxed text-muted-foreground">
-            Punya ide atau butuh konsultasi teknis? Ceritakan kebutuhan Anda — kami merespons dalam 1x24 jam kerja.
+            Punya ide atau butuh konsultasi teknis? Ceritakan kebutuhan Anda. Kami merespons dalam 1x24 jam kerja.
           </p>
         </div>
 

@@ -9,11 +9,11 @@ import { cn } from "@/lib/utils";
 import { useTheme } from "@/hooks/use-theme";
 
 const NAV_LINKS = [
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Work" },
-  { href: "#stats", label: "Process" },
-  { href: "#about", label: "About" },
-  { href: "#team", label: "Team" },
+  { href: "#services", label: "Layanan" },
+  { href: "#portfolio", label: "Karya" },
+  { href: "#stats", label: "Proses" },
+  { href: "#about", label: "Tentang" },
+  { href: "#team", label: "Tim" },
 ];
 
 export function Navbar() {
@@ -121,7 +121,7 @@ export function Navbar() {
             href="#contact"
             className="hidden md:inline-flex bg-primary text-primary-foreground px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-primary-hover transition-all shadow-sm active:scale-95 duration-200"
           >
-            Get Started
+            Mulai Proyek
           </a>
 
           <button
@@ -162,7 +162,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className="block text-center bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-90 transition-colors mt-4"
               >
-                Get Started
+                Mulai Proyek
               </a>
             </div>
           </motion.div>

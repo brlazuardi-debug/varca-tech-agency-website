@@ -52,20 +52,6 @@ export function Hero() {
           transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
           className="lg:col-span-6 flex flex-col justify-center text-left pt-6 lg:pt-0"
         >
-          {/* Live Status Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6 w-max border border-primary/10"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-            </span>
-            Enterprise Solutions Available
-          </motion.div>
-
           {/* Main Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -85,7 +71,7 @@ export function Hero() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-lg text-muted-foreground mb-10 max-w-lg leading-relaxed"
           >
-            Varca Tech delivers high-performance enterprise architecture and fluid interfaces that drive measurable growth and operational efficiency for modern organizations.
+            Kami membangun web, aplikasi, dan sistem backend untuk bisnis yang mau tumbuh. Kodenya bersih, antarmukanya cepat, dan semuanya dibuat untuk dipakai bertahun-tahun.
           </motion.p>
 
           {/* CTA Group */}
@@ -99,14 +85,14 @@ export function Hero() {
               href="#contact"
               className="bg-primary text-primary-foreground px-8 py-4 rounded-xl text-lg font-semibold hover:bg-primary-hover transition-all hover:shadow-lg active:scale-[0.98] duration-200 flex items-center justify-center gap-2 btn-press"
             >
-              Start Your Project
+              Mulai Proyek
               <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
               href="#portfolio"
               className="glass-panel text-foreground px-8 py-4 rounded-xl text-lg font-semibold hover:bg-muted/50 transition-all active:scale-[0.98] duration-200 flex items-center justify-center gap-2 btn-press"
             >
-              Explore Portfolio
+              Lihat Portofolio
             </Link>
           </motion.div>
         </motion.div>
@@ -121,7 +107,7 @@ export function Hero() {
           <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[600px] rounded-2xl lg:rounded-l-3xl overflow-hidden shadow-2xl border border-border/40 transform transition-transform hover:-translate-x-1 duration-500 glass-panel">
             <img
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUJG8iTd5cNWx4qg6h--LH-COC2cR4ldzovyv92n7oqFsppn6Sb9Xt6e3aliDMAEHObITTsAORshM8aLA_kSmQhuaW0hH95wXher1sRFIbWl2Bs77Kp3ETdTP0bGI64tZAY5IiaYO6RjyYwlEshWY8CEUFxp7yCCjXDTMQZZSDaJ19UAwqG4gCip0iQlm39pbIYl8Nc7CGiW_AAMCeKQJ9wLqojVFiDdnTeIHEGvW_2uby4fiqsdJUfQ"
-              alt="Varca Tech Dashboard Interface"
+              alt="Tampilan dashboard Varca Tech"
               className="w-full h-full object-cover object-left-top"
             />
 
@@ -131,7 +117,7 @@ export function Hero() {
                 <Gauge className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">System Response</p>
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Respons Sistem</p>
                 <p className="text-xl font-bold text-foreground">&lt; 50ms</p>
               </div>
             </div>

@@ -16,9 +16,9 @@ export function ServicesAnimated({ services }: { services?: Service[] }) {
           transition={{ duration: 0.5 }}
           className="mb-12 md:w-2/3"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Core Capabilities</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Layanan Kami</h2>
           <p className="text-lg text-muted-foreground">
-            Engineering excellence meets design precision. We build scalable foundations for complex business operations.
+            Kami mengerjakan bagian teknis yang paling ribet, dari arsitektur sistem sampai keamanan data. Semua dibangun dari pondasi yang bisa digedein tanpa mulai dari nol.
           </p>
         </motion.div>
 
@@ -38,16 +38,16 @@ export function ServicesAnimated({ services }: { services?: Service[] }) {
                 <span className="material-symbols-outlined text-3xl">architecture</span>
               </div>
               <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-                Enterprise Architecture
+                Arsitektur Sistem
               </h3>
               <p className="text-muted-foreground mb-6 max-w-xl leading-relaxed">
-                Robust, scalable system design tailored for high-volume enterprise operations. We architect resilient foundations that support rapid scaling and complex data orchestration without compromising on security or speed.
+                Desain sistem yang kokoh dan ikut tumbuh bersama bisnis Anda. Kami bangun pondasi yang stabil, aman, dan tetap cepat walau data makin banyak.
               </p>
             </div>
             <div className="relative z-10 w-full h-48 md:h-56 mt-4 rounded-xl overflow-hidden bg-background border border-border/40">
               <img
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAJqP34Y_E1_2uJ9mmOZShNufSQXhEtt-zHH_8mMiuHCvOdRncqaOrrDskvhhJKgiTmXZpxh4T8Y4N0IRNfjrEf-5hHpcahrzJB5sCQ03uJeNiVfQM7O03i5emV5W_CGVBn3hDv6CwDXtatdhMh1I4QpE1zM-H_2K_oS3F2TEHGvJfquaX555bO_I-2q5BrZvw92-qwNOD99a2GSX1gU8fZ121T_6bxm6Jgptf5LjMV-zmuRlqC5yjbQ"
-                alt="Enterprise Architecture 3D Render"
+                alt="Ilustrasi Arsitektur Sistem 3D"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -65,16 +65,16 @@ export function ServicesAnimated({ services }: { services?: Service[] }) {
               <span className="material-symbols-outlined text-3xl">touch_app</span>
             </div>
             <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
-              Fluid Interfaces
+              Desain Antarmuka
             </h3>
             <p className="text-muted-foreground flex-grow leading-relaxed">
-              Intuitive, high-density UI designs engineered for productivity. We prioritize clarity and responsive interactions to reduce cognitive load in complex workflows.
+              Antarmuka yang rapi dan cepat. Kami utamakan kejelasan, jadi pengguna tidak perlu menebak-nebak saat memakai sistem yang rumit.
             </p>
             <a
               href="#portfolio"
               className="mt-8 text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all w-max text-sm link-underline"
             >
-              View Case Studies <ArrowRight className="w-4 h-4" />
+              Lihat Studi Kasus <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
 
@@ -91,10 +91,10 @@ export function ServicesAnimated({ services }: { services?: Service[] }) {
             </div>
             <div>
               <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                Data Engineering
+                Pengolahan Data
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Streamlined pipelines and real-time processing architectures that turn massive datasets into actionable, low-latency insights.
+                Pipeline data dan pemrosesan real-time yang mengubah data besar menjadi angka yang bisa langsung dipakai untuk pengambilan keputusan.
               </p>
             </div>
           </motion.div>
@@ -112,10 +112,10 @@ export function ServicesAnimated({ services }: { services?: Service[] }) {
             </div>
             <div>
               <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
-                Cyber Resilience
+                Keamanan Siber
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                Zero-trust security frameworks integrated at the core level, ensuring enterprise data remains impenetrable across all vectors.
+                Keamanan ditanam sejak awal, bukan ditempel di akhir. Data pelanggan dijaga dari ancaman di semua jalur, termasuk akses internal.
               </p>
             </div>
           </motion.div>

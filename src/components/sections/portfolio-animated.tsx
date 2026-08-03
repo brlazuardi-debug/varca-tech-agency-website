@@ -8,7 +8,7 @@ const STITCH_PROJECTS = [
     title: "Nexus Financial Platform",
     category: "FinTech",
     secondaryTag: "Data Vis",
-    description: "High-frequency trading interface built for institutional speed and reliability.",
+    description: "Antarmuka trading berkecepatan tinggi untuk kebutuhan lembaga keuangan.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuAhJeRgMWMqXdU_OCdOkNd00nEUEk2WuH_bHkeu6FS-_9MZah_skeG2m_lWpiiPNSvIZ9uQ68DPqcVIjXtvW5Uv6G6m5eB-us-My6kDvujv7jYmU5sxoPEuoOrGzL91odFQJhsTeYlNogyP6gVSTzEAoNLJvXdu9rrhQJTdoy_FOEiAxVEVBMmJLF5mLLeuRwmVa6ta8WZzFshna6huTIeNeAxtfZXYFiQYnEwFnv4SkwhSh1Sr0ggVkA",
   },
@@ -16,7 +16,7 @@ const STITCH_PROJECTS = [
     title: "Aero Logistics Grid",
     category: "Logistics",
     secondaryTag: "Mapping",
-    description: "Global supply chain tracking system with real-time geographic data processing.",
+    description: "Sistem pelacakan rantai pasok dengan pemrosesan data geografis secara real-time.",
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuD2hAZQKdfeuu1v5gAp2Ok_7anTCOp8t87tFWDgylNMRmKrZFJTfEtjXHhRVN-clhXF9TfDffmgwTgo0C1lvnW37Ami8gVD_SWAyigqAeeiyKAr86NVg_BB4e5ibmvsENstnHsr6u7jkvdRn3f4sbgRAFbgUrSim_7ASFGfjjFmAX2r2H4KNvHEFYxCOto7esupslxPU2KL_E_hMokPM45aF3lEM6-AgRJjfFPLZ1VJr__mrC_Z65TgRA",
   },
@@ -40,14 +40,14 @@ export function PortfolioAnimated({ projects }: { projects?: Project[] }) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Featured Work</h2>
-            <p className="text-lg text-muted-foreground">Systems engineered for industry leaders.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Proyek Pilihan</h2>
+            <p className="text-lg text-muted-foreground">Beberapa karya yang sudah kami rilis dan masih dipakai sampai sekarang.</p>
           </div>
           <a
             href="#contact"
             className="bg-background text-primary border border-border/50 px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-accent/50 transition-colors shadow-sm btn-press"
           >
-            View All Projects
+            Lihat Semua Proyek
           </a>
         </div>
 

@@ -15,7 +15,7 @@ export function Footer() {
               Varca<span className="text-foreground">Tech</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-sm mb-6 leading-relaxed">
-              Architecting the future of enterprise software. We blend high-density utility with modern aesthetics for systems built to last.
+              Kami membangun perangkat lunak enterprise yang tahan lama: fungsional, rapi, dan dirancang untuk dipakai bertahun-tahun.
             </p>
             <div className="flex gap-3">
               <a
@@ -48,27 +48,27 @@ export function Footer() {
           <div className="md:col-span-8 lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
             <div>
               <h4 className="text-xs font-semibold text-foreground mb-4 uppercase tracking-wider">
-                Solutions
+                Layanan
               </h4>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li>
                   <a href="#services" className="hover:text-primary transition-colors link-underline">
-                    Enterprise Arch
+                    Arsitektur Sistem
                   </a>
                 </li>
                 <li>
                   <a href="#services" className="hover:text-primary transition-colors link-underline">
-                    Fluid UI/UX
+                    Desain UI/UX
                   </a>
                 </li>
                 <li>
                   <a href="#services" className="hover:text-primary transition-colors link-underline">
-                    Data Pipelines
+                    Pengolahan Data
                   </a>
                 </li>
                 <li>
                   <a href="#services" className="hover:text-primary transition-colors link-underline">
-                    Cybersecurity
+                    Keamanan Siber
                   </a>
                 </li>
               </ul>
@@ -76,27 +76,27 @@ export function Footer() {
 
             <div>
               <h4 className="text-xs font-semibold text-foreground mb-4 uppercase tracking-wider">
-                Company
+                Perusahaan
               </h4>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li>
                   <a href="#about" className="hover:text-primary transition-colors link-underline">
-                    About Us
+                    Tentang Kami
                   </a>
                 </li>
                 <li>
                   <a href="#about" className="hover:text-primary transition-colors link-underline">
-                    Careers
+                    Karier
                   </a>
                 </li>
                 <li>
                   <a href="#portfolio" className="hover:text-primary transition-colors link-underline">
-                    Work & Case Studies
+                    Proyek & Studi Kasus
                   </a>
                 </li>
                 <li>
                   <a href="#contact" className="hover:text-primary transition-colors link-underline">
-                    Contact Us
+                    Hubungi Kami
                   </a>
                 </li>
               </ul>
@@ -109,17 +109,17 @@ export function Footer() {
               <ul className="space-y-3 text-sm text-muted-foreground">
                 <li>
                   <a href="#" className="hover:text-primary transition-colors link-underline">
-                    Privacy Policy
+                    Kebijakan Privasi
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-primary transition-colors link-underline">
-                    Terms of Service
+                    Syarat & Ketentuan
                   </a>
                 </li>
                 <li>
                   <a href="#" className="hover:text-primary transition-colors link-underline">
-                    Cookies Policy
+                    Kebijakan Cookie
                   </a>
                 </li>
               </ul>
@@ -129,10 +129,10 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} Varca Tech. Built for the future.</p>
+          <p>© {new Date().getFullYear()} Varca Tech. Dibuat untuk jangka panjang.</p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="font-semibold text-foreground">All Systems Operational</span>
+            <span className="font-semibold text-foreground">Semua Sistem Normal</span>
           </div>
         </div>
       </div>

@@ -14,15 +14,15 @@ const STATS = [
 const PILLARS = [
   {
     label: "Arsitektur Bersih",
-    desc: "Kode yang terstruktur dan maintainable dari hari pertama.",
+    desc: "Kode yang terstruktur dan mudah dikelola sejak hari pertama.",
   },
   {
     label: "Desain Tidak Lekang Waktu",
-    desc: "UI yang relevan bertahun-tahun, bukan tren sesaat.",
+    desc: "UI yang masih terasa relevan bertahun-tahun, bukan sekadar tren.",
   },
   {
     label: "Transparansi Penuh",
-    desc: "Progress jelas, komunikasi terbuka, tidak ada surprise.",
+    desc: "Perkembangan jelas, komunikasi terbuka, tanpa kejutan.",
   },
 ];
 
@@ -67,7 +67,7 @@ function StatsCard() {
             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
             <div>
               <span className="text-sm font-semibold text-foreground">{p.label}</span>
-              <span className="text-sm text-muted-foreground"> — {p.desc}</span>
+              <span className="text-sm text-muted-foreground">: {p.desc}</span>
             </div>
           </div>
         ))}
@@ -96,11 +96,11 @@ export function About() {
           </h2>
 
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            Kami adalah tim yang percaya bahwa produk digital yang baik dibangun dari fondasi yang kokoh — arsitektur yang bersih, kode yang teruji, dan desain intuitif.
+            Kami percaya produk digital yang bagus dimulai dari fondasi yang kokoh: arsitektur bersih, kode teruji, dan desain yang nyaman dipakai.
           </p>
 
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Berbasis di Indonesia, kami melayani startup hingga enterprise dalam transformasi digital dari konsep awal hingga maintenance jangka panjang.
+            Kami berbasis di Indonesia dan melayani startup sampai korporasi, dari konsep awal hingga perawatan jangka panjang.
           </p>
 
           <div className="mt-8 flex items-center gap-2">
@@ -112,7 +112,7 @@ export function About() {
           </div>
 
           <p className="mt-6 text-base leading-relaxed text-foreground/90 font-medium">
-            Setiap keputusan teknis kami didasarkan pada satu prinsip utama: <em className="font-bold text-primary italic">apakah solusi ini tetap relevan dan reliable dalam 5+ tahun mendatang?</em>
+            Setiap keputusan teknis kami diukur dari satu pertanyaan: <em className="font-bold text-primary italic">apakah solusi ini masih relevan dan andal lima tahun ke depan?</em>
           </p>
         </motion.div>
 

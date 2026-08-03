@@ -3,10 +3,10 @@
 import { motion } from "framer-motion";
 
 const STATS = [
-  { value: "99.9%", label: "Uptime SLA" },
-  { value: "150+", label: "Enterprise Clients" },
-  { value: "45M", label: "Daily API Calls" },
-  { value: "24/7", label: "Support Active" },
+  { value: "99.9%", label: "Uptime Server" },
+  { value: "150+", label: "Klien Korporasi" },
+  { value: "45M", label: "Panggilan API per Hari" },
+  { value: "24/7", label: "Dukungan Aktif" },
 ];
 
 export function Stats() {

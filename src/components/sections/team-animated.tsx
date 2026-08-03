@@ -158,7 +158,7 @@ export function TeamAnimated({ members }: { members: TeamMember[] }) {
             Orang-orang di balik setiap produk
           </motion.h2>
           <motion.p variants={item} className="mt-4 text-lg text-muted-foreground">
-            Tim kecil dengan standar engineering tinggi untuk memberikan dampak besar.
+            Tim kecil yang menerapkan standar engineering tinggi. Hasilnya bisa Anda lihat dari kualitas setiap produk yang kami kirim.
           </motion.p>
         </motion.div>
 
