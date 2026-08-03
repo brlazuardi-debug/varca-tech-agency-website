@@ -3,16 +3,13 @@ import { Mail } from "lucide-react";
 
 import { db } from "@/lib/db";
 import { inquiries, services } from "@/db/schema";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { InquiryStatusSelect } from "@/components/admin/inquiry-status-select";
+
+const statusStyles: Record<string, string> = {
+  new: "admin-badge-info",
+  contacted: "admin-badge-purple",
+  closed: "admin-badge-default",
+};
 
 export default async function InquiriesPage() {
   const list = await db()
@@ -24,62 +21,81 @@ export default async function InquiriesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Inquiries</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--adm-t-base)]">Inquiries</h1>
+        <p className="mt-1 text-sm text-[var(--adm-t-muted)]">
           Kelola semua inquiry dari calon klien.
         </p>
       </div>
-      <Card className="shadow-card">
-        <CardHeader className="border-b border-border/50 pb-4">
-          <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
-              <Mail className="h-4 w-4 text-primary" />
-            </div>
-            Daftar Inquiry
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="pt-5">
-          <Table>
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Nama</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Email</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Layanan</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Pesan</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tanggal</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {list.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={6} className="text-center text-muted-foreground py-8">
-                    Belum ada inquiry.
-                  </TableCell>
-                </TableRow>
-              )}
-              {list.map(({ inquiry: i, serviceName }) => (
-                <TableRow key={i.id} className="group transition-colors hover:bg-muted/50">
-                  <TableCell className="font-medium text-foreground">{i.name}</TableCell>
-                  <TableCell className="text-muted-foreground">{i.email}</TableCell>
-                  <TableCell className="text-muted-foreground">{serviceName || "—"}</TableCell>
-                  <TableCell className="max-w-xs truncate text-muted-foreground">{i.message}</TableCell>
-                  <TableCell>
-                    <InquiryStatusSelect id={i.id} status={i.status} />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">
+
+      <div className="grid gap-4">
+        {list.length === 0 && (
+          <div className="admin-glass rounded-xl p-8 text-center text-[var(--adm-t-muted)]">
+            Belum ada inquiry.
+          </div>
+        )}
+        {list.map(({ inquiry: i, serviceName }) => (
+          <div
+            key={i.id}
+            className="admin-glass rounded-xl p-6 transition-all hover:shadow-lg"
+          >
+            <div className="flex items-start justify-between gap-4">
+              {/* Icon */}
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--adm-primary-soft)] text-[var(--adm-primary)]">
+                <Mail className="h-6 w-6" />
+              </div>
+
+              {/* Content */}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <h3 className="font-bold text-[var(--adm-t-base)]">{i.name}</h3>
+                  <span className="text-sm text-[var(--adm-t-muted)]">{i.email}</span>
+                  {i.company && (
+                    <span className="text-sm text-[var(--adm-t-light)]">• {i.company}</span>
+                  )}
+                </div>
+
+                {/* Service & Budget */}
+                <div className="flex items-center gap-4 mt-2 text-sm">
+                  {serviceName && (
+                    <span className="admin-badge admin-badge-info">
+                      {serviceName}
+                    </span>
+                  )}
+                  {i.budgetRange && (
+                    <span className="text-[var(--adm-t-muted)]">
+                      Budget: {i.budgetRange}
+                    </span>
+                  )}
+                </div>
+
+                {/* Message */}
+                <p className="mt-3 text-sm text-[var(--adm-t-muted)] line-clamp-3">
+                  {i.message}
+                </p>
+
+                {/* Meta */}
+                <div className="flex items-center gap-4 mt-3 text-xs text-[var(--adm-t-light)]">
+                  <span>
                     {new Date(i.createdAt).toLocaleDateString("id-ID", {
                       day: "numeric",
-                      month: "short",
+                      month: "long",
                       year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
                     })}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+                  </span>
+                  <span>Source: {i.source}</span>
+                </div>
+              </div>
+
+              {/* Status */}
+              <div className="shrink-0">
+                <InquiryStatusSelect id={i.id} status={i.status} />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

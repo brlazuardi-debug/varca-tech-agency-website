@@ -1,251 +1,143 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { ArrowRight, Gauge } from "lucide-react";
 import { motion } from "framer-motion";
-
-import { Button } from "@/components/ui/button";
-
-const container = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.5,
-      ease: [0.25, 0.46, 0.45, 0.94] as const,
-    },
-  },
-};
-
-const itemFast = {
-  hidden: { opacity: 0, y: 16 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: [0.25, 0.46, 0.45, 0.94] as const,
-    },
-  },
-};
-
-// Geometric mesh SVG — technical, precise, NOT organic blob
-function GeometricMesh() {
-  return (
-    <svg
-      viewBox="0 0 600 600"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="absolute inset-0 h-full w-full"
-      aria-hidden="true"
-    >
-      {/* Primary grid lines — subtle */}
-      <line x1="0" y1="150" x2="600" y2="150" stroke="oklch(0.70 0.12 265 / 0.15)" strokeWidth="1" />
-      <line x1="0" y1="300" x2="600" y2="300" stroke="oklch(0.70 0.12 265 / 0.12)" strokeWidth="1" />
-      <line x1="0" y1="450" x2="600" y2="450" stroke="oklch(0.70 0.12 265 / 0.10)" strokeWidth="1" />
-      <line x1="150" y1="0" x2="150" y2="600" stroke="oklch(0.70 0.12 265 / 0.12)" strokeWidth="1" />
-      <line x1="300" y1="0" x2="300" y2="600" stroke="oklch(0.70 0.12 265 / 0.10)" strokeWidth="1" />
-      <line x1="450" y1="0" x2="450" y2="600" stroke="oklch(0.70 0.12 265 / 0.08)" strokeWidth="1" />
-
-      {/* Diagonal accent lines */}
-      <line x1="0" y1="600" x2="200" y2="0" stroke="oklch(0.55 0.18 265 / 0.08)" strokeWidth="1" />
-      <line x1="100" y1="600" x2="600" y2="100" stroke="oklch(0.55 0.18 265 / 0.06)" strokeWidth="1" />
-      <line x1="0" y1="400" x2="600" y2="200" stroke="oklch(0.55 0.18 265 / 0.05)" strokeWidth="1" />
-
-      {/* Intersection dots — technical detail */}
-      {([
-        [150, 150], [300, 150], [450, 150],
-        [150, 300], [300, 300], [450, 300],
-        [150, 450], [300, 450], [450, 450],
-      ] as [number, number][]).map(([x, y], i) => (
-        <circle
-          key={i}
-          cx={x}
-          cy={y}
-          r={i === 4 ? 5 : 3}
-          fill="oklch(0.55 0.18 265)"
-          fillOpacity={i === 4 ? 0.6 : 0.2}
-        />
-      ))}
-
-      {/* Abstract 3D prism shape — geometric, not organic */}
-      <polygon
-        points="420,120 520,200 480,380 360,320"
-        fill="oklch(0.55 0.18 265 / 0.06)"
-        stroke="oklch(0.55 0.18 265 / 0.20)"
-        strokeWidth="1.5"
-      />
-      <polygon
-        points="520,200 580,280 480,380"
-        fill="oklch(0.42 0.19 265 / 0.08)"
-        stroke="oklch(0.55 0.18 265 / 0.15)"
-        strokeWidth="1"
-      />
-      <polygon
-        points="360,320 480,380 420,480 300,420"
-        fill="oklch(0.70 0.12 265 / 0.10)"
-        stroke="oklch(0.55 0.18 265 / 0.12)"
-        strokeWidth="1"
-      />
-
-      {/* Floating accent square */}
-      <rect
-        x="80"
-        y="80"
-        width="40"
-        height="40"
-        fill="none"
-        stroke="oklch(0.55 0.18 265 / 0.25)"
-        strokeWidth="1.5"
-        transform="rotate(15 100 100)"
-      />
-      <rect
-        x="500"
-        y="420"
-        width="28"
-        height="28"
-        fill="oklch(0.42 0.19 265 / 0.10)"
-        stroke="oklch(0.55 0.18 265 / 0.20)"
-        strokeWidth="1"
-        transform="rotate(-10 514 434)"
-      />
-
-      {/* Central glow ring */}
-      <circle
-        cx="300"
-        cy="300"
-        r="100"
-        fill="none"
-        stroke="oklch(0.42 0.19 265 / 0.08)"
-        strokeWidth="1"
-        strokeDasharray="8 4"
-      />
-      <circle
-        cx="300"
-        cy="300"
-        r="160"
-        fill="none"
-        stroke="oklch(0.55 0.18 265 / 0.05)"
-        strokeWidth="1"
-        strokeDasharray="4 8"
-      />
-    </svg>
-  );
-}
-
-const TRUST_ITEMS = [
-  "Next.js & React Specialists",
-  "PostgreSQL & NeonDB",
-  "UI/UX Engineering",
-  "API & Backend Systems",
-];
+import Link from "next/link";
 
 export function Hero() {
-  return (
-    <section className="relative min-h-[90vh] overflow-hidden bg-background">
-      {/* Subtle radial gradient overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 65% 50%, oklch(0.55 0.18 265 / 0.04) 0%, transparent 70%)",
-        }}
-      />
+  const sectionRef = useRef<HTMLElement>(null);
 
-      <div className="relative z-10 mx-auto flex min-h-[90vh] max-w-6xl px-4 py-24 sm:px-6 lg:min-h-[85vh]">
-        {/* Left: Content */}
+  // Mouse-following gradient orb
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const orb = section.querySelector<HTMLDivElement>(".gradient-orb-1");
+    const orb2 = section.querySelector<HTMLDivElement>(".gradient-orb-2");
+    if (!orb || !orb2) return;
+
+    const handleMouse = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+      orb.style.left = `${x - 20}%`;
+      orb.style.top = `${y - 10}%`;
+      orb2.style.right = `${100 - x - 15}%`;
+      orb2.style.bottom = `${100 - y - 10}%`;
+    };
+
+    section.addEventListener("mousemove", handleMouse);
+    return () => section.removeEventListener("mousemove", handleMouse);
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="relative min-h-[870px] flex items-center overflow-hidden pt-24 md:pt-32 pb-20 gradient-mesh noise-grain"
+    >
+      {/* Animated Gradient Orbs */}
+      <div className="gradient-orb gradient-orb-1" />
+      <div className="gradient-orb gradient-orb-2" />
+
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-50 z-0 pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 relative z-10 items-center px-6 md:px-10">
+        {/* Left weighted content */}
         <motion.div
-          className="flex w-full flex-col justify-center lg:w-3/5"
-          variants={container}
-          initial="hidden"
-          animate="show"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+          className="lg:col-span-6 flex flex-col justify-center text-left pt-6 lg:pt-0"
         >
-          {/* Badge */}
-          <motion.div variants={item}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium uppercase tracking-widest text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-              Agency Teknologi Terpercaya
+          {/* Live Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6 w-max border border-primary/10"
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
             </span>
+            Enterprise Solutions Available
           </motion.div>
 
-          {/* Headline */}
+          {/* Main Headline */}
           <motion.h1
-            variants={item}
-            className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-[3.5rem]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-foreground mb-6 leading-tight tracking-tight"
           >
-            Solusi digital yang{" "}
-            <span className="relative inline-block text-primary">
-              bertahan lama
-              {/* Accent underline — geometric SVG */}
-              <svg
-                viewBox="0 0 200 12"
-                fill="none"
-                className="absolute -bottom-2 left-0 h-3 w-full"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 8 C50 2, 150 2, 198 6"
-                  stroke="oklch(0.55 0.18 265)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            Built to Last,
+            <br />
+            <span className="text-gradient">Designed to Impress</span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
-            variants={itemFast}
-            className="mt-6 max-w-[520px] text-lg leading-relaxed text-muted-foreground"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-lg text-muted-foreground mb-10 max-w-lg leading-relaxed"
           >
-            Varca Tech membantu startup, UMKM, dan korporasi membangun web, aplikasi mobile, dan
-            produk digital yang cepat, aman, dan mudah dikembangkan.
+            Varca Tech delivers high-performance enterprise architecture and fluid interfaces that drive measurable growth and operational efficiency for modern organizations.
           </motion.p>
 
-          {/* CTA */}
-          <motion.div variants={itemFast} className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <Button size="lg" nativeButton={false} render={<a href="#contact" />}>
-              Mulai Proyek <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" nativeButton={false} render={<a href="#portfolio" />}>
-              Lihat Portfolio
-            </Button>
-          </motion.div>
-
-          {/* Trust strip */}
-          <motion.div variants={itemFast} className="mt-12">
-            <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              Teknologi yang kami kuasai
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
-              {TRUST_ITEMS.map((t) => (
-                <span key={t} className="flex items-center gap-1.5 text-sm text-foreground/70">
-                  <span className="h-1 w-1 rounded-full bg-primary" />
-                  {t}
-                </span>
-              ))}
-            </div>
+          {/* CTA Group */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex flex-col sm:flex-row gap-4"
+          >
+            <Link
+              href="#contact"
+              className="bg-primary text-primary-foreground px-8 py-4 rounded-xl text-lg font-semibold hover:bg-primary-hover transition-all hover:shadow-lg active:scale-[0.98] duration-200 flex items-center justify-center gap-2 btn-press"
+            >
+              Start Your Project
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              href="#portfolio"
+              className="glass-panel text-foreground px-8 py-4 rounded-xl text-lg font-semibold hover:bg-muted/50 transition-all active:scale-[0.98] duration-200 flex items-center justify-center gap-2 btn-press"
+            >
+              Explore Portfolio
+            </Link>
           </motion.div>
         </motion.div>
 
-        {/* Right: Geometric visual */}
-        <div className="hidden lg:flex lg:w-2/5 items-center justify-center relative">
-          <GeometricMesh />
-        </div>
-      </div>
+        {/* Overlapping Bleed-off Image */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
+          className="lg:col-span-6 relative mt-12 lg:mt-0 lg:-mr-[5vw]"
+        >
+          <div className="relative w-full aspect-[4/3] lg:aspect-auto lg:h-[600px] rounded-2xl lg:rounded-l-3xl overflow-hidden shadow-2xl border border-border/40 transform transition-transform hover:-translate-x-1 duration-500 glass-panel">
+            <img
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUJG8iTd5cNWx4qg6h--LH-COC2cR4ldzovyv92n7oqFsppn6Sb9Xt6e3aliDMAEHObITTsAORshM8aLA_kSmQhuaW0hH95wXher1sRFIbWl2Bs77Kp3ETdTP0bGI64tZAY5IiaYO6RjyYwlEshWY8CEUFxp7yCCjXDTMQZZSDaJ19UAwqG4gCip0iQlm39pbIYl8Nc7CGiW_AAMCeKQJ9wLqojVFiDdnTeIHEGvW_2uby4fiqsdJUfQ"
+              alt="Varca Tech Dashboard Interface"
+              className="w-full h-full object-cover object-left-top"
+            />
 
-      {/* Bottom fade */}
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" />
+            {/* Floating Glass Metric Card */}
+            <div className="absolute bottom-6 left-6 lg:left-[-1.5rem] glass-panel p-4 rounded-xl flex items-center gap-4 hidden sm:flex animate-bounce-subtle">
+              <div className="bg-primary/15 p-3 rounded-full text-primary">
+                <Gauge className="w-6 h-6" />
+              </div>
+              <div>
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">System Response</p>
+                <p className="text-xl font-bold text-foreground">&lt; 50ms</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

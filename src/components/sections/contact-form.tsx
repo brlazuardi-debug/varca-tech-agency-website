@@ -79,18 +79,17 @@ export function ContactForm({ services }: { services: { id: number; name: string
     }
   }
 
-  // ── Visual styling only below this line ──
   const inputCls =
-    "w-full rounded-lg border border-border bg-white px-3.5 py-2.5 text-foreground shadow-soft transition-colors duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50";
+    "w-full rounded-xl border border-border bg-card px-4 py-3 text-foreground shadow-sm transition-colors duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50";
   const errCls = (k: keyof FormState) =>
     errors[k] ? "border-destructive focus:border-destructive focus:ring-destructive/20" : "";
 
   return (
-    <div className="grid gap-12 lg:grid-cols-2">
+    <div className="grid gap-12 lg:grid-cols-2 items-start">
       {/* Left: Form */}
-      <form onSubmit={onSubmit} noValidate className="space-y-5">
+      <form onSubmit={onSubmit} noValidate className="space-y-5 glass-panel p-8 md:p-10 rounded-2xl">
         <div>
-          <Label htmlFor="name" className="mb-1.5 block text-sm font-medium text-white">
+          <Label htmlFor="name" className="mb-2 block text-sm font-semibold text-foreground">
             Nama <span className="text-destructive">*</span>
           </Label>
           <Input
@@ -98,12 +97,12 @@ export function ContactForm({ services }: { services: { id: number; name: string
             value={form.name}
             onChange={(e) => set("name", e.target.value)}
             className={`${inputCls} ${errCls("name")}`}
-            placeholder="Nama lengkap"
+            placeholder="Nama lengkap Anda"
           />
           {errors.name && <p className="mt-1.5 text-sm text-destructive">{errors.name}</p>}
         </div>
         <div>
-          <Label htmlFor="email" className="mb-1.5 block text-sm font-medium text-white">
+          <Label htmlFor="email" className="mb-2 block text-sm font-semibold text-foreground">
             Email <span className="text-destructive">*</span>
           </Label>
           <Input
@@ -118,7 +117,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
         </div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <Label htmlFor="company" className="mb-1.5 block text-sm font-medium text-white">
+            <Label htmlFor="company" className="mb-2 block text-sm font-semibold text-foreground">
               Perusahaan
             </Label>
             <Input
@@ -130,7 +129,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
             />
           </div>
           <div>
-            <Label htmlFor="budget" className="mb-1.5 block text-sm font-medium text-white">
+            <Label htmlFor="budget" className="mb-2 block text-sm font-semibold text-foreground">
               Budget Range
             </Label>
             <select
@@ -143,7 +142,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
                 Pilih budget...
               </option>
               {BUDGETS.map((b) => (
-                <option key={b} value={b} className="text-foreground">
+                <option key={b} value={b} className="text-foreground bg-card">
                   {b}
                 </option>
               ))}
@@ -151,7 +150,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
           </div>
         </div>
         <div>
-          <Label htmlFor="service" className="mb-1.5 block text-sm font-medium text-white">
+          <Label htmlFor="service" className="mb-2 block text-sm font-semibold text-foreground">
             Layanan
           </Label>
           <select
@@ -164,14 +163,14 @@ export function ContactForm({ services }: { services: { id: number; name: string
               Pilih layanan...
             </option>
             {services.map((s) => (
-              <option key={s.id} value={s.id} className="text-foreground">
+              <option key={s.id} value={s.id} className="text-foreground bg-card">
                 {s.name}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <Label htmlFor="message" className="mb-1.5 block text-sm font-medium text-white">
+          <Label htmlFor="message" className="mb-2 block text-sm font-semibold text-foreground">
             Pesan <span className="text-destructive">*</span>
           </Label>
           <Textarea
@@ -184,14 +183,13 @@ export function ContactForm({ services }: { services: { id: number; name: string
           {errors.message && <p className="mt-1.5 text-sm text-destructive">{errors.message}</p>}
         </div>
 
-        {/* ✅ Error/Success states — preserved exactly */}
         {status === "error" && (
-          <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive/90">
+          <div className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive font-medium">
             {errorMsg}
           </div>
         )}
         {status === "success" && (
-          <div className="rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm text-green-400">
+          <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-600 dark:text-emerald-400 font-medium">
             Terima kasih! Pesan Anda sudah kami terima. Tim kami akan menghubungi Anda secepatnya.
           </div>
         )}
@@ -199,7 +197,7 @@ export function ContactForm({ services }: { services: { id: number; name: string
         <Button
           type="submit"
           size="lg"
-          className="w-full sm:w-auto shadow-card"
+          className="w-full sm:w-auto px-8 py-3 rounded-xl font-semibold shadow-soft"
           disabled={status === "loading"}
         >
           {status === "loading" ? (
@@ -215,16 +213,14 @@ export function ContactForm({ services }: { services: { id: number; name: string
       </form>
 
       {/* Right: Info panel */}
-      <div className="space-y-8">
+      <div className="space-y-8 glass-panel p-8 md:p-10 rounded-2xl">
         <div>
-          <h3 className="text-xl font-semibold text-white">Hubungi Kami</h3>
-          <p className="mt-2 leading-relaxed text-white/60">
-            Punya ide atau butuh konsultasi? Ceritakan kebutuhan Anda — kami biasanya merespons dalam
-            1x24 jam kerja.
+          <h3 className="text-2xl font-bold text-foreground">Hubungi Kami</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">
+            Punya ide atau butuh konsultasi teknis? Ceritakan kebutuhan Anda — kami merespons dalam 1x24 jam kerja.
           </p>
         </div>
 
-        {/* Contact items with icon containers */}
         <ul className="space-y-4">
           {[
             { icon: Mail, label: "halo@varca.tech" },
@@ -232,29 +228,27 @@ export function ContactForm({ services }: { services: { id: number; name: string
             { icon: MapPin, label: "Jakarta, Indonesia" },
           ].map(({ icon: Icon, label }) => (
             <li key={label} className="flex items-center gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary border border-primary/20">
                 <Icon className="h-5 w-5" />
               </div>
-              <span className="text-white/80">{label}</span>
+              <span className="text-foreground font-medium">{label}</span>
             </li>
           ))}
         </ul>
 
-        {/* Divider */}
         <div className="flex items-center gap-3">
-          <div className="h-px flex-1 bg-white/10" />
-          <div className="h-1.5 w-1.5 rounded-full bg-primary/60" />
-          <div className="h-px flex-1 bg-white/10" />
+          <div className="h-px flex-1 bg-border" />
+          <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <div className="h-px flex-1 bg-border" />
         </div>
 
-        {/* Social */}
         <div className="flex gap-3">
           <a
             href="https://linkedin.com/company/varca-tech"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn Varca Tech"
-            className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-primary hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-all duration-200 hover:bg-primary hover:text-primary-foreground"
           >
             <LinkedinIcon className="h-5 w-5" />
           </a>
@@ -263,15 +257,14 @@ export function ContactForm({ services }: { services: { id: number; name: string
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Varca Tech"
-            className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-white/70 backdrop-blur-sm transition-all duration-200 hover:bg-primary hover:text-white"
+            className="flex h-11 w-11 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-all duration-200 hover:bg-primary hover:text-primary-foreground"
           >
             <GithubIcon className="h-5 w-5" />
           </a>
         </div>
 
-        {/* Trust message */}
-        <div className="rounded-xl border border-white/10 bg-white/5 p-4">
-          <p className="text-sm text-white/50">
+        <div className="rounded-xl border border-border bg-muted/50 p-4">
+          <p className="text-sm text-muted-foreground font-medium">
             Konsultasi gratis • Tanpa komitmen • Respons 1x24 jam
           </p>
         </div>

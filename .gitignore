@@ -43,3 +43,6 @@ next-env.d.ts
 
 # graphify cache
 graphify-out/
+
+# design preview artifacts
+stitch_assets/

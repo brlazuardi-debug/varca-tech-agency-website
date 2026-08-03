@@ -68,10 +68,13 @@ export const teamMembers = pgTable("team_members", {
   role: varchar("role", { length: 255 }).notNull(),
   bio: text("bio"),
   photoUrl: varchar("photo_url", { length: 500 }),
+  skills: text("skills").array().notNull().default([]),
   linkedin: varchar("linkedin", { length: 500 }),
   github: varchar("github", { length: 500 }),
   displayOrder: integer("display_order").default(0).notNull(),
   isActive: boolean("is_active").default(true).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export const servicesRelations = relations(services, ({ many }) => ({

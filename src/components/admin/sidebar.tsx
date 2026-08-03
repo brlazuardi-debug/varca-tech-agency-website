@@ -2,36 +2,78 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FolderKanban, LayoutDashboard, LogOut, Mail, Rocket } from "lucide-react";
+import {
+  FolderKanban,
+  LayoutDashboard,
+  LogOut,
+  Mail,
+  Moon,
+  Rocket,
+  Sun,
+  Users,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { signOut } from "@/app/admin/actions";
+import { useTheme } from "@/hooks/use-theme";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/inquiries", label: "Inquiries", icon: Mail },
   { href: "/admin/projects", label: "Proyek", icon: FolderKanban },
   { href: "/admin/services", label: "Layanan", icon: Rocket },
+  { href: "/admin/team", label: "Tim", icon: Users },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const darkMode = useTheme();
+
+  const toggleDarkMode = () => {
+    const next = !darkMode;
+    if (next) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+    localStorage.setItem("varca-theme", next ? "dark" : "light");
+  };
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-foreground md:flex dark:bg-[#141b2d] dark:border-r dark:border-white/8">
+    <aside className="admin-sidebar fixed inset-y-0 left-0 z-40 hidden w-64 flex-col md:flex">
       {/* Top accent line */}
-      <div className="h-px bg-gradient-to-r from-transparent via-primary to-transparent" />
+      <div className="h-px bg-gradient-to-r from-transparent via-[var(--adm-primary)] to-transparent" />
 
       {/* Logo */}
-      <div className="flex h-16 items-center border-b border-white/8 px-6">
+      <div className="flex h-16 items-center justify-between border-b border-[var(--adm-border)] px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-soft">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--adm-primary)] text-sm font-bold text-white shadow-md">
             V
           </span>
-          <span className="text-base font-bold text-white">
-            Varca<span className="text-primary dark:text-primary">Tech</span>
+          <span className="text-base font-bold text-[var(--adm-t-base)]">
+            Varca<span className="text-[var(--adm-primary)]">Tech</span>
           </span>
         </Link>
+      </div>
+
+      {/* Theme Toggle */}
+      <div className="border-b border-[var(--adm-border)] px-4 py-3">
+        <button
+          onClick={toggleDarkMode}
+          className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--adm-t-muted)] transition-all hover:bg-[var(--adm-bg-hover)] hover:text-[var(--adm-t-base)]"
+        >
+          {darkMode ? (
+            <>
+              <Sun className="h-4 w-4 text-amber-400" />
+              <span>Light Mode</span>
+            </>
+          ) : (
+            <>
+              <Moon className="h-4 w-4 text-[var(--adm-primary)]" />
+              <span>Dark Mode</span>
+            </>
+          )}
+        </button>
       </div>
 
       {/* Nav */}
@@ -43,20 +85,20 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150",
+                "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-150",
                 active
-                  ? "bg-primary/15 text-primary"
-                  : "text-white/50 hover:bg-white/5 hover:text-white/80"
+                  ? "bg-[var(--adm-primary-soft)] text-[var(--adm-primary)]"
+                  : "text-[var(--adm-t-muted)] hover:bg-[var(--adm-bg-hover)] hover:text-[var(--adm-t-base)]"
               )}
             >
               {/* Active indicator bar */}
               {active && (
-                <span className="absolute left-0 h-5 w-0.5 rounded-full bg-primary" />
+                <span className="absolute left-0 h-5 w-0.5 rounded-full bg-[var(--adm-primary)]" />
               )}
               <item.icon
                 className={cn(
                   "h-4 w-4 shrink-0 transition-colors",
-                  active ? "text-primary" : "text-white/30 group-hover:text-white/50"
+                  active ? "text-[var(--adm-primary)]" : "text-[var(--adm-t-light)] group-hover:text-[var(--adm-t-muted)]"
                 )}
               />
               {item.label}
@@ -66,12 +108,12 @@ export function AdminSidebar() {
       </nav>
 
       {/* Bottom — logout */}
-      <div className="border-t border-white/8 p-3">
+      <div className="border-t border-[var(--adm-border)] p-3">
         <button
           onClick={() => signOut()}
-          className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-white/40 transition-colors hover:bg-white/5 hover:text-white/70"
+          className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[var(--adm-t-light)] transition-colors hover:bg-[var(--adm-bg-hover)] hover:text-[var(--adm-t-base)]"
         >
-          <LogOut className="h-4 w-4 shrink-0 text-white/30 group-hover:text-white/50" />
+          <LogOut className="h-4 w-4 shrink-0" />
           Keluar
         </button>
       </div>

@@ -1,188 +1,97 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, FolderKanban } from "lucide-react";
-
 import type { Project } from "@/db/schema";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07 } },
-};
+const STITCH_PROJECTS = [
+  {
+    title: "Nexus Financial Platform",
+    category: "FinTech",
+    secondaryTag: "Data Vis",
+    description: "High-frequency trading interface built for institutional speed and reliability.",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAhJeRgMWMqXdU_OCdOkNd00nEUEk2WuH_bHkeu6FS-_9MZah_skeG2m_lWpiiPNSvIZ9uQ68DPqcVIjXtvW5Uv6G6m5eB-us-My6kDvujv7jYmU5sxoPEuoOrGzL91odFQJhsTeYlNogyP6gVSTzEAoNLJvXdu9rrhQJTdoy_FOEiAxVEVBMmJLF5mLLeuRwmVa6ta8WZzFshna6huTIeNeAxtfZXYFiQYnEwFnv4SkwhSh1Sr0ggVkA",
+  },
+  {
+    title: "Aero Logistics Grid",
+    category: "Logistics",
+    secondaryTag: "Mapping",
+    description: "Global supply chain tracking system with real-time geographic data processing.",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuD2hAZQKdfeuu1v5gAp2Ok_7anTCOp8t87tFWDgylNMRmKrZFJTfEtjXHhRVN-clhXF9TfDffmgwTgo0C1lvnW37Ami8gVD_SWAyigqAeeiyKAr86NVg_BB4e5ibmvsENstnHsr6u7jkvdRn3f4sbgRAFbgUrSim_7ASFGfjjFmAX2r2H4KNvHEFYxCOto7esupslxPU2KL_E_hMokPM45aF3lEM6-AgRJjfFPLZ1VJr__mrC_Z65TgRA",
+  },
+];
 
-const cardItem = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as const } },
-};
-
-function ProjectCard({
-  project,
-  index,
-}: {
-  project: Project;
-  index: number;
-}) {
-  const href = project.demoUrl ?? project.repoUrl;
+export function PortfolioAnimated({ projects }: { projects?: Project[] }) {
+  const displayProjects =
+    projects && projects.length > 0
+      ? projects.map((p) => ({
+          title: p.title,
+          category: p.techStack[0] || "Software",
+          secondaryTag: p.techStack[1] || "Engineering",
+          description: p.description || "",
+          image: p.thumbnail || STITCH_PROJECTS[0].image,
+        }))
+      : STITCH_PROJECTS;
 
   return (
-    <motion.div
-      variants={cardItem}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ delay: index * 0.05 }}
-    >
-      <Card className="group relative overflow-hidden shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card-hover">
-        {/* Image area */}
-        <div className="relative aspect-video overflow-hidden bg-muted">
-          {project.thumbnail ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={project.thumbnail}
-              alt={project.title}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-foreground/5 to-foreground/10">
-              {/* Geometric fallback */}
-              <svg viewBox="0 0 80 80" className="h-16 w-16 text-foreground/10" aria-hidden="true">
-                <rect x="10" y="20" width="60" height="40" stroke="currentColor" strokeWidth="2" fill="none" />
-                <line x1="10" y1="20" x2="40" y2="0" stroke="currentColor" strokeWidth="2" />
-                <line x1="40" y1="0" x2="70" y2="20" stroke="currentColor" strokeWidth="2" />
-              </svg>
-              <span className="mt-3 text-sm font-medium text-foreground/30">{project.title.charAt(0)}</span>
-            </div>
-          )}
-
-          {/* Hover overlay with action */}
-          {href && (
-            <div className="absolute inset-0 flex items-center justify-center bg-foreground/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-foreground shadow-lg transition-transform duration-200 hover:scale-105"
-              >
-                Lihat Proyek <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-          )}
-
-          {/* Project count badge — top right */}
-          <span className="absolute right-3 top-3 rounded-md bg-background/90 px-2 py-1 text-xs font-medium text-foreground/70 backdrop-blur-sm">
-            #{index + 1}
-          </span>
+    <section id="portfolio" className="py-24 px-6 md:px-10 border-t border-border/30 gradient-mesh noise-grain">
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Featured Work</h2>
+            <p className="text-lg text-muted-foreground">Systems engineered for industry leaders.</p>
+          </div>
+          <a
+            href="#contact"
+            className="bg-background text-primary border border-border/50 px-6 py-2.5 rounded-lg font-medium text-sm hover:bg-accent/50 transition-colors shadow-sm btn-press"
+          >
+            View All Projects
+          </a>
         </div>
 
-        {/* Info */}
-        <CardHeader className="pb-0">
-          <h3 className="text-base font-semibold text-foreground">{project.title}</h3>
-        </CardHeader>
-        <CardContent className="pt-3">
-          <p className="line-clamp-2 text-sm text-muted-foreground">{project.description}</p>
-          {/* Tech tags — pill with subtle border */}
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {project.techStack.slice(0, 5).map((t) => (
-              <span
-                key={t}
-                className="rounded-full border border-border/60 bg-muted/60 px-2.5 py-0.5 text-xs font-medium text-muted-foreground"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-}
-
-export function PortfolioAnimated({ projects }: { projects: Project[] }) {
-  if (projects.length === 0) {
-    return (
-      <section id="portfolio" className="scroll-mt-20 bg-white py-20 md:py-24">
-        <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
-          <motion.div
-            variants={container}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="max-w-2xl mx-auto"
-          >
-            <motion.div variants={cardItem}>
-              <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-primary">
-                <span className="h-px w-6 bg-primary" />
-                Portfolio
-                <span className="h-px w-6 bg-primary" />
-              </span>
-            </motion.div>
-            <motion.h2
-              variants={cardItem}
-              className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl"
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          {displayProjects.map((p, i) => (
+            <motion.div
+              key={p.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
+              className={`group cursor-pointer ${i % 2 === 1 ? "md:mt-12" : ""}`}
             >
-              Portfolio
-            </motion.h2>
-          </motion.div>
-          <div className="mt-12 flex flex-col items-center gap-3 text-muted-foreground">
-            <FolderKanban className="h-12 w-12 text-primary/30" />
-            <p className="font-medium text-foreground/60">Belum ada proyek</p>
-            <p className="text-sm">Proyek pertama akan tampil di sini.</p>
-          </div>
-        </div>
-      </section>
-    );
-  }
+              <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden glass-panel mb-6 relative">
+                {/* Gradient overlay on hover */}
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10" />
 
-  return (
-    <section id="portfolio" className="scroll-mt-20 bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          className="max-w-2xl"
-        >
-          <motion.div variants={cardItem}>
-            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-primary">
-              <span className="h-px w-6 bg-primary" />
-              Portfolio
-            </span>
-          </motion.div>
-          <motion.h2
-            variants={cardItem}
-            className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl"
-          >
-            Beberapa proyek yang pernah kami kerjakan
-          </motion.h2>
-          <motion.p variants={cardItem} className="mt-4 text-lg text-muted-foreground">
-            Setiap proyek adalah bukti nyata kemampuan engineering dan desain kami.
-          </motion.p>
+                {/* Image with scale effect */}
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
 
-          {/* Geometric divider */}
-          <motion.div variants={cardItem} className="mt-6 flex items-center gap-2">
-            <div className="h-px flex-1 bg-border" />
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="text-primary">
-              <polygon points="8,1 15,8 8,15 1,8" stroke="currentColor" strokeWidth="1.5" fill="none" />
-            </svg>
-            <div className="h-px flex-1 bg-border" />
-          </motion.div>
-        </motion.div>
+              {/* Tags */}
+              <div className="flex items-center gap-2 mb-3">
+                <span className="bg-accent text-accent-foreground px-2.5 py-1 rounded text-xs font-semibold">
+                  {p.category}
+                </span>
+                <span className="bg-accent text-accent-foreground px-2.5 py-1 rounded text-xs font-semibold">
+                  {p.secondaryTag}
+                </span>
+              </div>
 
-        {/* Projects grid */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-          className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
+              {/* Title & Description */}
+              <h3 className="text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                {p.title}
+              </h3>
+              <p className="text-muted-foreground text-base leading-relaxed">{p.description}</p>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

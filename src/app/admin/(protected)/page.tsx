@@ -12,30 +12,21 @@ import {
 
 import { db } from "@/lib/db";
 import { inquiries, projects, services, teamMembers } from "@/db/schema";
-import { Badge } from "@/components/ui/badge";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import Link from "next/link";
 import {
   AdminDoughnutChart,
   AdminLineChart,
 } from "@/components/admin/admin-charts";
+import Link from "next/link";
 
 const statusStyles: Record<string, string> = {
-  active: "bg-green-500/10 text-green-600 border border-green-500/20",
-  published: "bg-green-500/10 text-green-600 border border-green-500/20",
-  new: "bg-primary/10 text-primary border border-primary/20",
-  draft: "bg-yellow-500/10 text-yellow-600 border border-yellow-500/20",
-  inactive: "bg-muted text-muted-foreground",
-  archived: "bg-muted text-muted-foreground",
-  contacted: "bg-purple-500/10 text-purple-600 border border-purple-500/20",
-  closed: "bg-muted text-muted-foreground",
+  active: "admin-badge-success",
+  published: "admin-badge-success",
+  new: "admin-badge-info",
+  draft: "admin-badge-warning",
+  inactive: "admin-badge-default",
+  archived: "admin-badge-default",
+  contacted: "admin-badge-purple",
+  closed: "admin-badge-default",
 };
 
 export default async function DashboardPage() {
@@ -111,7 +102,7 @@ export default async function DashboardPage() {
       label: "Anggota Tim",
       value: totalTeam.toLocaleString("id-ID"),
       icon: Users,
-      tone: "danger",
+      tone: "info",
       pill: { text: "aktif", dir: "flat" },
       compare: "di halaman team",
     },
@@ -135,8 +126,8 @@ export default async function DashboardPage() {
   const hasStatus = donut.some((d) => d.value > 0);
 
   return (
-    <div className="admin-shell">
-      {/* HERO — Adminator style */}
+    <div>
+      {/* HERO */}
       <section className="admin-hero">
         <div>
           <span className="admin-eyebrow">{dateFmt.format(new Date())}</span>
@@ -151,14 +142,14 @@ export default async function DashboardPage() {
         <div className="admin-hero-actions">
           <Link
             href="/admin/inquiries"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border bg-background px-3 text-sm font-medium text-foreground shadow-soft transition-colors hover:bg-muted"
+            className="admin-btn admin-btn-secondary"
           >
             <Mail className="h-4 w-4" />
             Inquiries
           </Link>
           <Link
             href="/admin/projects"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary-hover"
+            className="admin-btn admin-btn-primary"
           >
             <FolderKanban className="h-4 w-4" />
             Kelola Proyek
@@ -166,7 +157,7 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      {/* KPI GRID — Adminator style */}
+      {/* KPI GRID */}
       <section className="admin-kpi-grid" aria-label="Metrik utama">
         {kpis.map((k) => (
           <article key={k.label} className="admin-kpi-card">
@@ -196,7 +187,7 @@ export default async function DashboardPage() {
         ))}
       </section>
 
-      {/* CHARTS — Adminator style */}
+      {/* CHARTS */}
       <section className="admin-chart-grid">
         <div className="admin-card">
           <div className="admin-card-title">Inquiry Minggu Ini</div>
@@ -205,10 +196,10 @@ export default async function DashboardPage() {
               <AdminLineChart labels={lineLabels} values={lineValues} />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
-                  <CalendarDays className="h-5 w-5 text-muted-foreground" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--adm-bg-muted)]">
+                  <CalendarDays className="h-5 w-5 text-[var(--adm-t-muted)]" />
                 </div>
-                <p className="text-sm font-medium text-muted-foreground">
+                <p className="text-sm font-medium text-[var(--adm-t-muted)]">
                   Belum ada inquiry minggu ini
                 </p>
               </div>
@@ -225,10 +216,10 @@ export default async function DashboardPage() {
               />
             ) : (
               <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
-                  <Mail className="h-5 w-5 text-muted-foreground" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--adm-bg-muted)]">
+                  <Mail className="h-5 w-5 text-[var(--adm-t-muted)]" />
                 </div>
-                <p className="text-sm font-medium text-muted-foreground">
+                <p className="text-sm font-medium text-[var(--adm-t-muted)]">
                   Belum ada data status
                 </p>
               </div>
@@ -238,59 +229,57 @@ export default async function DashboardPage() {
       </section>
 
       {/* RECENT INQUIRIES */}
-      <div className="admin-card admin-table-card">
-        <div className="flex items-center justify-between px-5 pb-3 pt-4">
+      <div className="admin-card">
+        <div className="flex items-center justify-between mb-4">
           <div className="admin-card-title !mb-0">Inquiry Terbaru</div>
           <Link
             href="/admin/inquiries"
-            className="text-sm font-medium text-primary hover:underline"
+            className="text-sm font-medium text-[var(--adm-primary)] hover:underline"
           >
             Lihat semua →
           </Link>
         </div>
-        <div className="admin-table-scroll">
-          <Table>
-            <TableHeader>
-              <TableRow className="hover:bg-transparent">
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Nama</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Layanan</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Status</TableHead>
-                <TableHead className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Tanggal</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {recentInquiries.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={4} className="py-8 text-center text-muted-foreground">
-                    Belum ada inquiry.
-                  </TableCell>
-                </TableRow>
-              )}
-              {recentInquiries.map(({ inquiry: i, serviceName }) => (
-                <TableRow key={i.id} className="group transition-colors hover:bg-muted/50">
-                  <TableCell className="font-medium text-foreground">{i.name}</TableCell>
-                  <TableCell className="text-muted-foreground">{serviceName || "—"}</TableCell>
-                  <TableCell>
-                    <Badge className={statusStyles[i.status] ?? "bg-muted text-muted-foreground"}>
-                      {i.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">
-                    <span className="inline-flex items-center gap-1.5">
-                      <CalendarDays className="h-3.5 w-3.5" />
-                      {new Date(i.createdAt).toLocaleDateString("id-ID", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                      })}
-                    </span>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+        <div className="space-y-3">
+          {recentInquiries.length === 0 && (
+            <div className="py-8 text-center text-[var(--adm-t-muted)]">
+              Belum ada inquiry.
+            </div>
+          )}
+          {recentInquiries.map(({ inquiry: i, serviceName }) => (
+            <div
+              key={i.id}
+              className="flex items-center justify-between p-4 rounded-xl bg-[var(--adm-bg-muted)]/50 hover:bg-[var(--adm-bg-muted)] transition-colors"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[var(--adm-primary-soft)] text-[var(--adm-primary)]">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="font-medium text-[var(--adm-t-base)]">{i.name}</div>
+                  <div className="text-sm text-[var(--adm-t-muted)]">
+                    {serviceName || "Tanpa layanan"} • {i.email}
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className={cn("admin-badge", statusStyles[i.status] ?? "admin-badge-default")}>
+                  {i.status}
+                </span>
+                <span className="text-xs text-[var(--adm-t-light)]">
+                  {new Date(i.createdAt).toLocaleDateString("id-ID", {
+                    day: "numeric",
+                    month: "short",
+                  })}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   );
+}
+
+function cn(...classes: (string | undefined)[]) {
+  return classes.filter(Boolean).join(" ");
 }

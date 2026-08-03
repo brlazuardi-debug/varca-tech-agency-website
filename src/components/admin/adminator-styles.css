@@ -1,59 +1,69 @@
 /* ============================================================
-   Adminator-inspired design system — ported to Tailwind-compatible
-   plain CSS. Scoped to .admin-shell so it never leaks into the
-   public site. Tokens mirror Adminator 2026 (_tokens.scss).
+   Admin Panel - Fluent Edge Theme
+   Matches landing page design system
    ============================================================ */
 
-.admin-shell {
-  /* Adminator light tokens */
-  --adm-bg-body: #f0f4f8;
+:root {
+  /* Light Mode - Fluent Edge Enterprise */
+  --adm-bg-body: #fafafc;
   --adm-bg-card: #ffffff;
-  --adm-bg-hover: #f8fafc;
-  --adm-bg-muted: #f1f5f9;
-  --adm-t-base: #1e293b;
-  --adm-t-muted: #64748b;
-  --adm-t-light: #94a3b8;
-  --adm-border: #e4e8ef;
-  --adm-primary: #2563eb;
-  --adm-primary-soft: #eff6ff;
+  --adm-bg-hover: #f5f2ff;
+  --adm-bg-muted: #efecff;
+  --adm-t-base: #1a1a2e;
+  --adm-t-muted: #414752;
+  --adm-t-light: #717783;
+  --adm-border: #e2e0fc;
+  --adm-primary: #0067c0;
+  --adm-primary-hover: #004f96;
+  --adm-primary-soft: #dbe7ff;
   --adm-success: #10b981;
   --adm-success-soft: #ecfdf5;
   --adm-warning: #f59e0b;
   --adm-warning-soft: #fffbeb;
-  --adm-danger: #ef4444;
-  --adm-danger-soft: #fef2f2;
+  --adm-danger: #ba1a1a;
+  --adm-danger-soft: #ffdad6;
   --adm-info: #0ea5e9;
   --adm-info-soft: #f0f9ff;
   --adm-purple: #8b5cf6;
   --adm-purple-soft: #f5f3ff;
-  --adm-shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
-  --adm-shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.08), 0 4px 6px -4px rgb(15 23 42 / 0.05);
+  --adm-shadow-card: 0 4px 12px -2px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --adm-shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.03);
 }
 
-/* Dark mode — tokens follow site .dark class */
-.dark .admin-shell {
-  --adm-bg-body: #0b1120;
-  --adm-bg-card: #141b2d;
-  --adm-bg-hover: #1c2438;
-  --adm-bg-muted: #1a2237;
-  --adm-t-base: #f1f5f9;
-  --adm-t-muted: #94a3b8;
-  --adm-t-light: #64748b;
-  --adm-border: #222c42;
-  --adm-primary: #60a5fa;
-  --adm-primary-soft: #0f2847;
+/* Dark Mode - Fluent Edge Deep Charcoal */
+.dark {
+  --adm-bg-body: #0f0f1a;
+  --adm-bg-card: #1c1c2b;
+  --adm-bg-hover: #2a2a3d;
+  --adm-bg-muted: #2a2a3d;
+  --adm-t-base: #f8f8ff;
+  --adm-t-muted: #a6a6c0;
+  --adm-t-light: #717783;
+  --adm-border: rgba(255, 255, 255, 0.1);
+  --adm-primary: #4c9eff;
+  --adm-primary-hover: #6bb3ff;
+  --adm-primary-soft: #003366;
   --adm-success: #34d399;
   --adm-success-soft: #0f2a20;
   --adm-warning: #fbbf24;
   --adm-warning-soft: #2b1f08;
-  --adm-danger: #f87171;
+  --adm-danger: #ff6b6b;
   --adm-danger-soft: #2b1414;
   --adm-info: #38bdf8;
   --adm-info-soft: #0d2232;
   --adm-purple: #a78bfa;
   --adm-purple-soft: #1e1a2c;
-  --adm-shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.25);
-  --adm-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --adm-shadow-card: 0 4px 12px -2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --adm-shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Sidebar */
+.admin-sidebar {
+  background: var(--adm-bg-card);
+  border-right: 1px solid var(--adm-border);
+}
+.dark .admin-sidebar {
+  background: var(--adm-bg-card);
 }
 
 /* Hero (dashboard header) */
@@ -115,11 +125,12 @@
   border-radius: 0.75rem;
   padding: 1.1rem 1.15rem;
   box-shadow: var(--adm-shadow-card);
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .admin-kpi-card:hover {
   box-shadow: var(--adm-shadow-lg);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  border-color: var(--adm-primary);
 }
 .admin-kpi-top {
   display: flex;
@@ -216,6 +227,10 @@
   border-radius: 0.75rem;
   box-shadow: var(--adm-shadow-card);
   padding: 1.1rem 1.15rem;
+  transition: all 0.3s;
+}
+.admin-card:hover {
+  box-shadow: var(--adm-shadow-lg);
 }
 .admin-card-title {
   font-size: 0.9rem;
@@ -229,14 +244,122 @@
 }
 .admin-chart-wrap.tall { height: 300px; }
 
-/* Recent table (Adminator .table-ish) */
+/* Recent table */
 .admin-table-card { padding: 0; overflow: hidden; }
 .admin-table-scroll { overflow-x: auto; }
 .admin-table-scroll table {
   font-variant-numeric: tabular-nums;
 }
 
-/* Reduced motion — kill hover lift for vestibular users */
+/* Glass Panel for Admin */
+.admin-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: var(--adm-shadow-card);
+}
+.dark .admin-glass {
+  background: rgba(28, 28, 43, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Gradient Mesh Background for Admin */
+.admin-gradient-bg {
+  position: relative;
+  overflow: hidden;
+}
+.admin-gradient-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 103, 192, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 60% at 80% 60%, rgba(76, 158, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .admin-gradient-bg::before {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(76, 158, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 60% at 80% 60%, rgba(0, 103, 192, 0.08) 0%, transparent 50%);
+}
+
+/* Admin Input Styles */
+.admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--adm-border);
+  background: var(--adm-bg-card);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--adm-t-base);
+  transition: all 0.2s;
+}
+.admin-input:focus {
+  outline: none;
+  border-color: var(--adm-primary);
+  box-shadow: 0 0 0 3px rgba(0, 103, 192, 0.15);
+}
+.dark .admin-input:focus {
+  box-shadow: 0 0 0 3px rgba(76, 158, 255, 0.2);
+}
+
+/* Admin Button Styles */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+.admin-btn-primary {
+  background: var(--adm-primary);
+  color: white;
+  border: none;
+}
+.admin-btn-primary:hover {
+  background: var(--adm-primary-hover);
+}
+.admin-btn-secondary {
+  background: transparent;
+  color: var(--adm-t-base);
+  border: 1px solid var(--adm-border);
+}
+.admin-btn-secondary:hover {
+  background: var(--adm-bg-hover);
+}
+.admin-btn-danger {
+  background: var(--adm-danger);
+  color: white;
+  border: none;
+}
+.admin-btn-danger:hover {
+  opacity: 0.9;
+}
+
+/* Badge Styles */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.admin-badge-success { background: var(--adm-success-soft); color: var(--adm-success); }
+.admin-badge-warning { background: var(--adm-warning-soft); color: var(--adm-warning); }
+.admin-badge-danger { background: var(--adm-danger-soft); color: var(--adm-danger); }
+.admin-badge-info { background: var(--adm-info-soft); color: var(--adm-info); }
+.admin-badge-purple { background: var(--adm-purple-soft); color: var(--adm-purple); }
+.admin-badge-default { background: var(--adm-bg-muted); color: var(--adm-t-muted); }
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .admin-kpi-card { transition: none; }
   .admin-kpi-card:hover { transform: none; }

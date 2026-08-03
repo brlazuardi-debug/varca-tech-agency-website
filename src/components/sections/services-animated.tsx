@@ -1,141 +1,125 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, Layers, Layout, Monitor, Palette, Server, Smartphone, Wrench } from "lucide-react";
-
+import { ArrowRight } from "lucide-react";
 import type { Service } from "@/db/schema";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 
-const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  web: Monitor,
-  mobile: Smartphone,
-  uiux: Layers,
-  backend: Server,
-  branding: Palette,
-  maintenance: Wrench,
-};
-
-function formatIDR(n: string | null): string | null {
-  if (!n) return null;
-  const num = Number(n);
-  if (Number.isNaN(num)) return null;
-  return "Rp " + num.toLocaleString("id-ID");
-}
-
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.07 } },
-};
-
-const cardItem = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as const } },
-};
-
-function ServiceCard({
-  service,
-  featured,
-  index,
-}: {
-  service: Service;
-  featured: boolean;
-  index: number;
-}) {
-  const Icon = ICONS[service.slug.split("-")[0]] ?? Layout;
-
+export function ServicesAnimated({ services }: { services?: Service[] }) {
   return (
-    <motion.div variants={cardItem} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} transition={{ delay: index * 0.05 }}>
-      <Card
-        className={`group relative h-full transition-all duration-300 hover:-translate-y-1 ${
-          featured
-            ? "border-primary/30 shadow-card hover:shadow-card-hover ring-1 ring-primary/10"
-            : "shadow-card hover:shadow-card-hover"
-        }`}
-      >
-        {/* Top accent line — more prominent on featured */}
-        {featured && (
-          <div className="absolute inset-x-0 top-0 h-0.5 rounded-t-xl bg-primary/60" />
-        )}
-
-        <CardHeader>
-          {/* Icon container — rounded-xl matching card radius */}
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/8">
-            <Icon className="h-5 w-5 text-primary" />
-          </div>
-          <CardTitle className="mt-4 text-xl font-semibold text-foreground">
-            {service.name}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="flex flex-col flex-1">
-          <p className="text-muted-foreground">{service.description}</p>
-          <ul className="mt-4 space-y-2 flex-1">
-            {service.features.slice(0, 4).map((f) => (
-              <li key={f} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                {f}
-              </li>
-            ))}
-          </ul>
-          {formatIDR(service.priceStarting) && (
-            <p className="mt-4 text-sm font-medium text-muted-foreground">
-              Mulai dari{" "}
-              <span className="font-semibold text-foreground">
-                {formatIDR(service.priceStarting)}
-              </span>
-            </p>
-          )}
-          {/* Primary CTA — not outline */}
-          <Button className="mt-6 w-full" nativeButton={false} render={<a href="#contact" />}>
-            Konsultasi Gratis
-          </Button>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-}
-
-export function ServicesAnimated({ services }: { services: Service[] }) {
-  return (
-    <section id="services" className="scroll-mt-20 bg-muted/30 py-20 md:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header — left-aligned for enterprise density */}
+    <section id="services" className="py-24 px-6 md:px-10 border-t border-border/30 gradient-mesh noise-grain">
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Header */}
         <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="max-w-2xl"
+          transition={{ duration: 0.5 }}
+          className="mb-12 md:w-2/3"
         >
-          <motion.div variants={cardItem}>
-            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-primary">
-              <span className="h-px w-6 bg-primary" />
-              Layanan Kami
-            </span>
-          </motion.div>
-          <motion.h2
-            variants={cardItem}
-            className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl"
-          >
-            Satu tim untuk seluruh kebutuhan digital Anda
-          </motion.h2>
-          <motion.p variants={cardItem} className="mt-4 text-lg text-muted-foreground">
-            Dari web hingga aplikasi mobile — setiap layanan didukung oleh standar engineering yang ketat.
-          </motion.p>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Core Capabilities</h2>
+          <p className="text-lg text-muted-foreground">
+            Engineering excellence meets design precision. We build scalable foundations for complex business operations.
+          </p>
         </motion.div>
 
-        {/* Cards grid */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-40px" }}
-          className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {services.map((s, i) => (
-            <ServiceCard key={s.id} service={s} featured={i === 0} index={i} />
-          ))}
-        </motion.div>
+        {/* Bento Grid Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Flagship Card: Enterprise Architecture (Spans 8 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="md:col-span-8 glass-panel rounded-2xl p-8 md:p-10 flex flex-col justify-between group relative overflow-hidden card-glow-hover"
+          >
+            <div className="absolute right-0 top-0 w-64 h-64 bg-primary/10 dark:bg-primary/20 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none" />
+            <div className="relative z-10">
+              <div className="w-14 h-14 bg-background text-primary rounded-xl flex items-center justify-center mb-6 shadow-sm border border-border/60">
+                <span className="material-symbols-outlined text-3xl">architecture</span>
+              </div>
+              <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                Enterprise Architecture
+              </h3>
+              <p className="text-muted-foreground mb-6 max-w-xl leading-relaxed">
+                Robust, scalable system design tailored for high-volume enterprise operations. We architect resilient foundations that support rapid scaling and complex data orchestration without compromising on security or speed.
+              </p>
+            </div>
+            <div className="relative z-10 w-full h-48 md:h-56 mt-4 rounded-xl overflow-hidden bg-background border border-border/40">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAJqP34Y_E1_2uJ9mmOZShNufSQXhEtt-zHH_8mMiuHCvOdRncqaOrrDskvhhJKgiTmXZpxh4T8Y4N0IRNfjrEf-5hHpcahrzJB5sCQ03uJeNiVfQM7O03i5emV5W_CGVBn3hDv6CwDXtatdhMh1I4QpE1zM-H_2K_oS3F2TEHGvJfquaX555bO_I-2q5BrZvw92-qwNOD99a2GSX1gU8fZ121T_6bxm6Jgptf5LjMV-zmuRlqC5yjbQ"
+                alt="Enterprise Architecture 3D Render"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
+
+          {/* Fluid Interfaces (Spans 4 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="md:col-span-4 glass-panel rounded-2xl p-8 md:p-10 flex flex-col group card-glow-hover"
+          >
+            <div className="w-14 h-14 bg-background text-primary rounded-xl flex items-center justify-center mb-6 shadow-sm border border-border/60">
+              <span className="material-symbols-outlined text-3xl">touch_app</span>
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+              Fluid Interfaces
+            </h3>
+            <p className="text-muted-foreground flex-grow leading-relaxed">
+              Intuitive, high-density UI designs engineered for productivity. We prioritize clarity and responsive interactions to reduce cognitive load in complex workflows.
+            </p>
+            <a
+              href="#portfolio"
+              className="mt-8 text-primary font-semibold flex items-center gap-2 hover:gap-3 transition-all w-max text-sm link-underline"
+            >
+              View Case Studies <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
+
+          {/* Data Engineering (Spans 6 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="md:col-span-6 glass-panel rounded-2xl p-8 flex items-start gap-6 group card-glow-hover"
+          >
+            <div className="w-14 h-14 bg-background text-primary rounded-xl flex items-center justify-center shrink-0 shadow-sm border border-border/60">
+              <span className="material-symbols-outlined text-3xl">database</span>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                Data Engineering
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Streamlined pipelines and real-time processing architectures that turn massive datasets into actionable, low-latency insights.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Cyber Resilience (Spans 6 cols) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="md:col-span-6 glass-panel rounded-2xl p-8 flex items-start gap-6 group card-glow-hover"
+          >
+            <div className="w-14 h-14 bg-background text-primary rounded-xl flex items-center justify-center shrink-0 shadow-sm border border-border/60">
+              <span className="material-symbols-outlined text-3xl">security</span>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                Cyber Resilience
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Zero-trust security frameworks integrated at the core level, ensuring enterprise data remains impenetrable across all vectors.
+              </p>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

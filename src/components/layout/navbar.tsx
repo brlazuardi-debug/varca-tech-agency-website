@@ -2,33 +2,33 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Moon, Sun } from "lucide-react";
 import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/hooks/use-theme";
 
 const NAV_LINKS = [
-  { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Portfolio" },
+  { href: "#portfolio", label: "Work" },
+  { href: "#stats", label: "Process" },
+  { href: "#about", label: "About" },
   { href: "#team", label: "Team" },
-  { href: "#contact", label: "Contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const darkMode = useTheme();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Track active section for underline indicator
   useEffect(() => {
     const sectionIds = NAV_LINKS.map((l) => l.href.replace("#", ""));
     const observer = new IntersectionObserver(
@@ -48,39 +48,40 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const toggleDarkMode = () => {
+    const next = !darkMode;
+
+    // Update DOM
+    if (next) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+
+    // Persist preference
+    localStorage.setItem("varca-theme", next ? "dark" : "light");
+  };
+
   return (
-    <header
+    <nav
+      id="main-nav"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed top-0 w-full z-50 transition-all duration-300 border-b",
         scrolled || open
-          ? "border-b border-border/60 bg-background/95 shadow-soft backdrop-blur-sm"
-          : "border-b border-transparent bg-background/80 backdrop-blur-sm"
+          ? "bg-background/95 backdrop-blur-xl border-border shadow-md"
+          : "bg-background/80 backdrop-blur-xl border-border/40 shadow-sm"
       )}
     >
-      {/* Top accent line — appears on scroll */}
-      <div
-        className={cn(
-          "absolute inset-x-0 top-0 h-px bg-primary transition-opacity duration-300",
-          scrolled || open ? "opacity-40" : "opacity-0"
-        )}
-      />
-
-      <nav
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6"
-        aria-label="Utama"
-      >
-        {/* Logo — indigo mark, clean text */}
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Varca Tech — Beranda">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-sm font-bold text-primary-foreground shadow-soft">
-            V
-          </span>
-          <span className="text-lg font-bold tracking-tight text-foreground">
-            Varca<span className="text-primary">Tech</span>
-          </span>
+      <div className="flex justify-between items-center px-6 md:px-10 py-4 max-w-7xl mx-auto">
+        <Link
+          href="/"
+          className="text-2xl font-extrabold tracking-tight text-primary hover:opacity-90 transition-opacity"
+        >
+          Varca<span className="text-foreground">Tech</span>
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden items-center gap-1 md:flex">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex items-center gap-8">
           {NAV_LINKS.map((l) => {
             const sectionId = l.href.replace("#", "");
             const isActive = activeSection === sectionId;
@@ -89,120 +90,84 @@ export function Navbar() {
                 key={l.href}
                 href={l.href}
                 className={cn(
-                  "group relative rounded-md px-3 py-2 text-sm font-medium transition-colors duration-150",
+                  "text-sm font-semibold transition-colors duration-200 py-1 border-b-2",
                   isActive
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "text-primary border-primary"
+                    : "text-muted-foreground border-transparent hover:text-foreground hover:border-border"
                 )}
               >
                 {l.label}
-                {/* Underline active indicator */}
-                <span
-                  className={cn(
-                    "absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-primary transition-all duration-200",
-                    isActive
-                      ? "opacity-100 scale-x-100"
-                      : "opacity-0 scale-x-50 group-hover:opacity-50 group-hover:scale-x-75"
-                  )}
-                />
               </a>
             );
           })}
-          <div className="ml-2">
-            <Button size="sm" nativeButton={false} render={<a href="#contact" />}>
-              Hubungi Kami
-            </Button>
-          </div>
         </div>
 
-        {/* Mobile hamburger — morphing animation */}
-        <button
-          type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-label={open ? "Tutup menu" : "Buka menu"}
-        >
-          <AnimatePresence mode="wait">
-            {open ? (
-              <motion.div
-                key="close"
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-              >
-                <X className="h-5 w-5" />
-              </motion.div>
+        {/* Action Controls */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            aria-label="Toggle Theme"
+            onClick={toggleDarkMode}
+            className="flex items-center justify-center hover:bg-muted p-2.5 rounded-xl border border-border/60 transition-all duration-200 hover:border-primary/30 group"
+          >
+            {darkMode ? (
+              <Sun className="w-4 h-4 text-amber-400 transition-transform group-hover:rotate-45" />
             ) : (
-              <motion.div
-                key="menu"
-                initial={{ rotate: 90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: -90, opacity: 0 }}
-                transition={{ duration: 0.15 }}
-              >
-                <Menu className="h-5 w-5" />
-              </motion.div>
+              <Moon className="w-4 h-4 text-slate-600 transition-transform group-hover:-rotate-12" />
             )}
-          </AnimatePresence>
-        </button>
-      </nav>
+          </button>
 
-      {/* Mobile menu — animated slide */}
+          <a
+            href="#contact"
+            className="hidden md:inline-flex bg-primary text-primary-foreground px-6 py-2.5 rounded-xl font-semibold text-sm hover:bg-primary-hover transition-all shadow-sm active:scale-95 duration-200"
+          >
+            Get Started
+          </a>
+
+          <button
+            type="button"
+            className="md:hidden text-foreground p-2 rounded-lg hover:bg-muted"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-label={open ? "Tutup menu" : "Buka menu"}
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-            className="overflow-hidden border-t border-border/50 bg-background/95 backdrop-blur-sm md:hidden"
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
           >
-            <div className="px-4 pb-4 pt-2 space-y-1">
-              {NAV_LINKS.map((l, i) => {
-                const sectionId = l.href.replace("#", "");
-                const isActive = activeSection === sectionId;
-                return (
-                  <motion.a
-                    key={l.href}
-                    href={l.href}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.04, duration: 0.2 }}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "flex items-center gap-2 rounded-lg px-3 py-2.5 text-base font-medium transition-colors",
-                      isActive
-                        ? "bg-primary/5 text-primary"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                    )}
-                  >
-                    {isActive && (
-                      <span className="h-1 w-1 rounded-full bg-primary" />
-                    )}
-                    {l.label}
-                  </motion.a>
-                );
-              })}
-              <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: NAV_LINKS.length * 0.04 + 0.05, duration: 0.2 }}
-              >
-                <Button
-                  size="lg"
-                  className="mt-3 w-full"
-                  nativeButton={false}
-                  render={<a href="#contact" onClick={() => setOpen(false)} />}
+            <div className="px-6 py-4 space-y-3">
+              {NAV_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block text-base font-semibold text-muted-foreground hover:text-foreground transition-colors py-2"
                 >
-                  Hubungi Kami
-                </Button>
-              </motion.div>
+                  {l.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="block text-center bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold text-sm hover:opacity-90 transition-colors mt-4"
+              >
+                Get Started
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </nav>
   );
 }
