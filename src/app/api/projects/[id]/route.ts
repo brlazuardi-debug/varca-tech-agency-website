@@ -1,5 +1,6 @@
 import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { db } from "@/lib/db";
@@ -59,6 +60,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
       .returning();
     if (!row)
       return Response.json({ success: false, error: "Proyek tidak ditemukan." }, { status: 404 });
+    revalidatePath("/");
     return Response.json({ success: true, data: row });
   } catch (err) {
     console.error("Project update failed:", err);
@@ -76,6 +78,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
       .returning();
     if (!row)
       return Response.json({ success: false, error: "Proyek tidak ditemukan." }, { status: 404 });
+    revalidatePath("/");
     return Response.json({ success: true, data: row });
   } catch (err) {
     console.error("Project delete failed:", err);

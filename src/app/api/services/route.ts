@@ -1,5 +1,6 @@
 import { asc, eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { db } from "@/lib/db";
@@ -61,6 +62,7 @@ export async function POST(req: NextRequest) {
         slug: parsed.data.slug ?? slugify(parsed.data.name),
       })
       .returning();
+    revalidatePath("/");
     return Response.json({ success: true, data: row }, { status: 201 });
   } catch (err) {
     console.error("Service create failed:", err);
